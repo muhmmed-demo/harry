@@ -4,6 +4,7 @@ import "@/creature-master-exhibit.css";
 import { useEffect, useState, useRef } from "react";
 import { CreatureModelCanvas } from "@/components/CreatureModelCanvas";
 import { MagicalWandCursor } from "@/components/MagicalWandCursor";
+import { MagizoologistAtelier } from "@/components/MagizoologistAtelier";
 import { ForestLivingAtmosphere, SkyLivingAtmosphere, WaterLivingAtmosphere, DangerLivingAtmosphere } from "@/components/LivingAtmosphere";
 import { basiliskMystery, creatureRecords, galleryRecords, type CreatureId, type GalleryId } from "@/data/museumData";
 import { discoverCreature, getForestCreatureState, grantBadge, loadMuseumProgress, saveMuseumProgress, updateForestCreatureState, type MuseumProgress } from "@/lib/museumProgress";
@@ -12,7 +13,7 @@ import { loadAudioSettings, playClockTick, playMuseumEffect, saveAudioSettings, 
 /** Design reminder: Forest Hall stays a cinematic Gothic museum location; discovery cues are physical, sparse, and never HUD-like. Water Wing is an independent submerged realm of living rock, glass-water, and contextual discoveries—not a blue-lit hall. */
 
 type Language = "ar" | "en";
-type Overlay = "map" | "journal" | "audio" | "quiz" | "gallery" | "creature" | "restricted" | null;
+type Overlay = "map" | "journal" | "audio" | "quiz" | "gallery" | "creature" | "restricted" | "atelier" | null;
 type ForestTravel = "hall" | "opening" | "corridor" | "wing" | "returning";
 type SkyTravel = "hall" | "opening" | "corridor" | "wing" | "returning";
 type WaterTravel = "hall" | "opening" | "corridor" | "wing" | "returning";
@@ -117,10 +118,10 @@ const medalContent = {
 
 const museumText = {
   ar: {
-    map: "خريطة المتحف", journal: "جورنال المتحف", sound: "الصوت", settings: "إعدادات الصوت", backgroundMusic: "موسيقى الخلفية", musicLevel: "مستوى الموسيقى", effects: "المؤثرات", voices: "أصوات المخلوقات", mapTitle: "خريطة المتحف", mapCopy: "اختاري معرضًا لفتح سجلاته ومعروضاته الحية.", journalTitle: "جورنال الزائر", journalCopy: "سجل خاص بكل قاعة ومخلوق ودليل ووسام اكتشفته.", galleries: "الأقسام المستكشفة", creatures: "المخلوقات المكتشفة", clues: "الأدلة المكتشفة", badges: "الأوسمة", noDiscoveries: "ما زال الجورنال ينتظر أول اكتشاف.", enterMap: "دخول المتحف", explore: "استكشفي المعرض", selectCreature: "اختاري مخلوقًا", returnMap: "العودة للخريطة", returnGallery: "العودة للمعرض", facts: "سجل الحقائق", personality: "الطبع", dialogue: "رسالة المعروض", animation: "الحركة", listen: "استمع", readSource: "مصدر السجل", restricted: "الجناح المحظور", locked: "مقفل", unlocked: "تم فتح الجناح", lockedCopy: "ثلاثة أختام تحرس هذا الجناح. ابدئي لغز البازيليسك لفتح السجل.", solve: "حل اللغز", seal: "الختم", clueFound: "تمت إضافة دليل إلى الجورنال", honorBadge: "وسام الشرف", honorBadgeCopy: "نجحت في اختبار عالم المخلوقات داخل بهو الدخول.", quizOptional: "اختبار اختياري", mysterySolved: "تم فك أختام الجناح المحظور.", next: "التالي", correct: "إجابة صحيحة", wrong: "إجابة غير صحيحة، راجعي السجل وحاولي مرة أخرى.", retryMystery: "إعادة اللغز",
+    map: "خريطة المتحف", journal: "جورنال المتحف", sound: "الصوت", settings: "إعدادات الصوت", backgroundMusic: "موسيقى الخلفية", musicLevel: "مستوى الموسيقى", effects: "المؤثرات", voices: "أصوات المخلوقات", mapTitle: "خريطة المتحف", mapCopy: "اختاري معرضًا لفتح سجلاته ومعروضاته الحية.", journalTitle: "جورنال الزائر", journalCopy: "سجل خاص بكل قاعة ومخلوق ودليل ووسام اكتشفته.", galleries: "الأقسام المستكشفة", creatures: "المخلوقات المكتشفة", clues: "الأدلة المكتشفة", badges: "الأوسمة", noDiscoveries: "ما زال الجورنال ينتظر أول اكتشاف.", enterMap: "دخول المتحف", explore: "استكشفي المعرض", selectCreature: "اختاري مخلوقًا", returnMap: "العودة للخريطة", returnGallery: "العودة للمعرض", facts: "سجل الحقائق", personality: "الطبع", dialogue: "رسالة المعروض", animation: "الحركة", listen: "استمع", readSource: "مصدر السجل", restricted: "الجناح المحظور", locked: "مقفل", unlocked: "تم فتح الجناح", lockedCopy: "ثلاثة أختام تحرس هذا الجناح. ابدئي لغز البازيليسك لفتح السجل.", solve: "حل اللغز", seal: "الختم", clueFound: "تمت إضافة دليل إلى الجورنال", honorBadge: "وسام الشرف", honorBadgeCopy: "نجحت في اختبار عالم المخلوقات داخل بهو الدخول.", quizOptional: "اختبار اختياري", mysterySolved: "تم فك أختام الجناح المحظور.", next: "التالي", correct: "إجابة صحيحة", wrong: "إجابة غير صحيحة، راجعي السجل وحاولي مرة أخرى.", retryMystery: "إعادة اللغز", atelier: "المرسم السحري 🎨", atelierTitle: "كراسة الرسام السحري",
   },
   en: {
-    map: "MUSEUM MAP", journal: "MUSEUM JOURNAL", sound: "SOUND CONTROL", settings: "SOUND SETTINGS", backgroundMusic: "BACKGROUND MUSIC", musicLevel: "MUSIC LEVEL", effects: "SOUND EFFECTS", voices: "CREATURE VOICE-OVERS", mapTitle: "MUSEUM MAP", mapCopy: "Choose a gallery to open its living records and exhibits.", journalTitle: "VISITOR JOURNAL", journalCopy: "A personal record of every gallery, creature, clue, and badge you have uncovered.", galleries: "EXPLORED GALLERIES", creatures: "DISCOVERED CREATURES", clues: "DISCOVERED CLUES", badges: "EARNED BADGES", noDiscoveries: "The journal is waiting for its first discovery.", enterMap: "ENTER MUSEUM", explore: "EXPLORE GALLERY", selectCreature: "CHOOSE A CREATURE", returnMap: "RETURN TO MAP", returnGallery: "RETURN TO GALLERY", facts: "FACT FILE", personality: "PERSONALITY", dialogue: "EXHIBIT MESSAGE", animation: "ANIMATION", listen: "LISTEN", readSource: "RECORD SOURCE", restricted: "RESTRICTED WING", locked: "LOCKED", unlocked: "UNLOCKED", lockedCopy: "Three seals guard this wing. Begin the Basilisk mystery to open its record.", solve: "SOLVE THE MYSTERY", seal: "SEAL", clueFound: "A clue has been added to the journal", honorBadge: "HONOR BADGE", honorBadgeCopy: "Awarded for completing the optional Entrance Hall Magizoologist Quiz.", quizOptional: "OPTIONAL QUIZ", mysterySolved: "The Restricted Wing seals have been released.", next: "CONTINUE", correct: "Correct answer", wrong: "Not quite. Review the record and try again.", retryMystery: "RESTART MYSTERY",
+    map: "MUSEUM MAP", journal: "MUSEUM JOURNAL", sound: "SOUND CONTROL", settings: "SOUND SETTINGS", backgroundMusic: "BACKGROUND MUSIC", musicLevel: "MUSIC LEVEL", effects: "SOUND EFFECTS", voices: "CREATURE VOICE-OVERS", mapTitle: "MUSEUM MAP", mapCopy: "Choose a gallery to open its living records and exhibits.", journalTitle: "VISITOR JOURNAL", journalCopy: "A personal record of every gallery, creature, clue, and badge you have uncovered.", galleries: "EXPLORED GALLERIES", creatures: "DISCOVERED CREATURES", clues: "DISCOVERED CLUES", badges: "EARNED BADGES", noDiscoveries: "The journal is waiting for its first discovery.", enterMap: "ENTER MUSEUM", explore: "EXPLORE GALLERY", selectCreature: "CHOOSE A CREATURE", returnMap: "RETURN TO MAP", returnGallery: "RETURN TO GALLERY", facts: "FACT FILE", personality: "PERSONALITY", dialogue: "EXHIBIT MESSAGE", animation: "ANIMATION", listen: "LISTEN", readSource: "RECORD SOURCE", restricted: "RESTRICTED WING", locked: "LOCKED", unlocked: "UNLOCKED", lockedCopy: "Three seals guard this wing. Begin the Basilisk mystery to open its record.", solve: "SOLVE THE MYSTERY", seal: "SEAL", clueFound: "A clue has been added to the journal", honorBadge: "HONOR BADGE", honorBadgeCopy: "Awarded for completing the optional Entrance Hall Magizoologist Quiz.", quizOptional: "OPTIONAL QUIZ", mysterySolved: "The Restricted Wing seals have been released.", next: "CONTINUE", correct: "Correct answer", wrong: "Not quite. Review the record and try again.", retryMystery: "RESTART MYSTERY", atelier: "ARTISTIC HANDS 🎨", atelierTitle: "THE MAGIZOOLOGIST'S SKETCHBOOK",
   },
 } as const;
 
@@ -396,6 +397,7 @@ export default function GameCanvas() {
     <button className="forest-entrance" onClick={beginForestJourney} aria-label={language === "ar" ? "الانتقال إلى جناح الغابة" : "Enter the Forest Wing"}><span>{language === "ar" ? "جناح الغابة" : "FOREST WING"}</span></button>
     <button className="water-entrance" onClick={beginWaterJourney} aria-label={language === "ar" ? "الانتقال إلى جناح الماء" : "Enter the Water Wing"}><span>{language === "ar" ? "جناح الماء" : "WATER WING"}</span><i aria-hidden="true" /></button>
     <button className="danger-entrance" onClick={beginDangerJourney} aria-label={language === "ar" ? "الانتقال إلى جناح المخلوقات الخطيرة" : "Enter the Dangerous Creatures Wing"}><span>{language === "ar" ? "جناح المخلوقات الخطيرة" : "DANGEROUS CREATURES"}</span><i aria-hidden="true" /></button>
+    <button className="atelier-entrance-hotspot" onClick={() => setOverlay("atelier")} aria-label={language === "ar" ? "مرسم المستكشف السحري" : "Magizoologist's Atelier"}><span>🎨 {language === "ar" ? "المرسم السحري" : "Artistic Hands"}</span><i aria-hidden="true">✦</i></button>
     <button className={`restricted-entrance ${progress.restrictedMidnightUnlocked ? "is-unsealed" : "is-locked"}`} onClick={beginRestrictedJourney} aria-label={language === "ar" ? (progress.restrictedMidnightUnlocked ? "دخول الجناح المحظور" : "ممنوع الدخول حتى منتصف الليل وحل اللغز") : (progress.restrictedMidnightUnlocked ? "Enter the Restricted Wing" : "No entry until midnight and the riddle is solved")}><span>{language === "ar" ? "ممنوع الدخول" : "NO ENTRY"}</span><em>{language === "ar" ? "مختوم" : "SEALED"}</em><i aria-hidden="true" /></button>
     {forestTravel !== "hall" && <ForestJourney language={language} phase={forestTravel} progress={progress} onProgress={setProgress} onReturn={returnFromForest} onInspectCreature={openCreature} musicEnabled={audioSettings.music} musicVolume={audioSettings.musicVolume} onToggleMusic={() => updateAudio("music", !audioSettings.music)} onMusicVolumeChange={updateMusicVolume} musicLabel={musicControlCopy} muteMusicLabel={muteMusicCopy} />}
     {skyTravel !== "hall" && <SkyHall language={language} phase={skyTravel} onReturn={returnFromSky} onInspectCreature={openCreature} musicEnabled={audioSettings.music} musicVolume={audioSettings.musicVolume} onToggleMusic={() => updateAudio("music", !audioSettings.music)} onMusicVolumeChange={updateMusicVolume} musicLabel={musicControlCopy} muteMusicLabel={muteMusicCopy} />}
@@ -406,16 +408,17 @@ export default function GameCanvas() {
 
     <header className="atlas-header">
       <div className="atlas-brand"><i className="atlas-symbol" aria-hidden="true" /><div><span>{t.title}</span><strong>{t.hall}</strong></div></div>
-      <nav className="atlas-nav" aria-label="Museum tools"><button className="mobile-tools-trigger" onClick={() => setMobileToolsOpen((open) => !open)} aria-expanded={mobileToolsOpen} aria-label={language === "ar" ? "أدوات المتحف" : "Museum tools"}>☰</button><div className={`atlas-tool-cluster ${mobileToolsOpen ? "is-open" : ""}`}><button className="atlas-tool-menu-item atlas-knowledge-menu-item" onClick={() => { startChallenge(); setMobileToolsOpen(false); }}><i aria-hidden="true">◉</i><span>{t.console}</span><b>{t.challenge}</b></button><button onClick={() => { openMap(); setMobileToolsOpen(false); }}>{ui.map}</button><button onClick={() => { setOverlay("journal"); setMobileToolsOpen(false); }}>{ui.journal}</button><button className="audio-pill" onClick={() => { setOverlay("audio"); setMobileToolsOpen(false); }}>● {ui.sound}</button><div className="language-switch" dir="ltr"><button className={language === "en" ? "active" : ""} onClick={() => { setLanguage("en"); setMobileToolsOpen(false); }}>EN</button><button className={language === "ar" ? "active" : ""} onClick={() => { setLanguage("ar"); setMobileToolsOpen(false); }}>ع</button></div></div></nav>
+      <nav className="atlas-nav" aria-label="Museum tools"><button className="mobile-tools-trigger" onClick={() => setMobileToolsOpen((open) => !open)} aria-expanded={mobileToolsOpen} aria-label={language === "ar" ? "أدوات المتحف" : "Museum tools"}>☰</button><div className={`atlas-tool-cluster ${mobileToolsOpen ? "is-open" : ""}`}><button className="atlas-tool-menu-item atlas-knowledge-menu-item" onClick={() => { startChallenge(); setMobileToolsOpen(false); }}><i aria-hidden="true">◉</i><span>{t.console}</span><b>{t.challenge}</b></button><button onClick={() => { openMap(); setMobileToolsOpen(false); }}>{ui.map}</button><button onClick={() => { setOverlay("journal"); setMobileToolsOpen(false); }}>{ui.journal}</button><button className="atlas-tool-menu-item" onClick={() => { setOverlay("atelier"); setMobileToolsOpen(false); }}>{ui.atelier}</button><button className="audio-pill" onClick={() => { setOverlay("audio"); setMobileToolsOpen(false); }}>● {ui.sound}</button><div className="language-switch" dir="ltr"><button className={language === "en" ? "active" : ""} onClick={() => { setLanguage("en"); setMobileToolsOpen(false); }}>EN</button><button className={language === "ar" ? "active" : ""} onClick={() => { setLanguage("ar"); setMobileToolsOpen(false); }}>ع</button></div></div></nav>
     </header>
 
     <p className="hall-wayfinding" aria-hidden="true">{t.hall}</p>
 
     {overlay === "map" && <Overlay onClose={() => setOverlay(null)}><MuseumMap language={language} ui={ui} progress={progress} onGallery={openGallery} onRestricted={beginRestrictedJourney} /></Overlay>}
-    {overlay === "journal" && <Overlay onClose={() => setOverlay(null)}><MuseumJournal language={language} ui={ui} progress={progress} /></Overlay>}
+    {overlay === "journal" && <Overlay onClose={() => setOverlay(null)}><MuseumJournal language={language} ui={ui} progress={progress} onOpenAtelier={() => setOverlay("atelier")} /></Overlay>}
     {overlay === "audio" && <Overlay onClose={() => setOverlay(null)}><AudioSettingsPanel ui={ui} settings={audioSettings} onChange={updateAudio} onMusicVolumeChange={updateMusicVolume} /></Overlay>}
     {overlay === "gallery" && activeGallery && activeGallery !== "forest" && activeGallery !== "water" && activeGallery !== "dangerous" && <Overlay onClose={() => setOverlay(null)}><GalleryView language={language} ui={ui} galleryId={activeGallery} onBack={openMap} onCreature={openCreature} /></Overlay>}
     {overlay === "creature" && activeCreature && <CreatureExhibit language={language} ui={ui} creatureId={activeCreature} audioSettings={audioSettings} isMidnight={isMidnight} onBack={() => setOverlay(null)} />}
+    {overlay === "atelier" && <MagizoologistAtelier language={language} onBack={() => setOverlay(null)} onInspectCreature={(creatureId) => { setOverlay("creature"); setActiveCreature(creatureId); }} />}
     {overlay === "quiz" && <Overlay onClose={() => setOverlay(null)}><SequentialQuiz t={t} medal={medal} activeQuestion={activeQuestion} answer={answer} score={score} complete={quizComplete} visitorName={visitorName} onVisitorNameChange={setVisitorName} onAnswer={chooseAnswer} onContinue={continueChallenge} onRestart={startChallenge} onDownload={(tier, label, name) => downloadAchievementBadge({ tier, label, score, total: quizLength, language, name })} /></Overlay>}
     {(() => {
       const getGuideTrack = () => {
@@ -485,7 +488,7 @@ function MuseumMap({ language, ui, progress, onGallery, onRestricted }: { langua
   </div></section>;
 }
 
-function MuseumJournal({ language, ui, progress }: { language: Language; ui: (typeof museumText)[Language]; progress: MuseumProgress }) {
+function MuseumJournal({ language, ui, progress, onOpenAtelier }: { language: Language; ui: (typeof museumText)[Language]; progress: MuseumProgress; onOpenAtelier?: () => void }) {
   const creatureNames = progress.discoveredCreatures.map((id) => creatureRecords[id].name[language]);
   const clueMap: Record<string, string> = {
     "basilisk-reflection": language === "ar" ? "دليل الانعكاس" : "REFLECTION CLUE",
@@ -504,6 +507,19 @@ function MuseumJournal({ language, ui, progress }: { language: Language; ui: (ty
     <JournalSection label={ui.creatures} count={creatureNames.length} entries={creatureNames} empty={ui.noDiscoveries} />
     <JournalSection label={ui.clues} count={clueNames.length} entries={clueNames} empty={ui.noDiscoveries} />
     <JournalSection label={ui.badges} count={badgeNames.length} entries={badgeNames} empty={ui.noDiscoveries} emphasis />
+    <div className="journal-atelier-banner">
+      <div className="journal-atelier-info">
+        <span>🎨 {language === "ar" ? "مقتنيات الأيدي المبدعة" : "GALLERY OF HANDCRAFTS"}</span>
+        <h3>{language === "ar" ? "كراسة الرسام السحري (6 لوحات)" : "The Magizoologist's Sketchbook (6 Artworks)"}</h3>
+        <p>{language === "ar" ? "اسكتشات ميدانية يدوية بالرصاص والزجاج المعشق توثق الكائنات السحرية." : "Handcrafted field studies and luminous stained glass documenting magical beasts."}</p>
+      </div>
+      {onOpenAtelier && (
+        <button onClick={onOpenAtelier} className="journal-atelier-btn">
+          <span>{language === "ar" ? "دخول المرسم وفحص اللوحات" : "Explore Atelier"}</span>
+          <span> ↗</span>
+        </button>
+      )}
+    </div>
   </div></section>;
 }
 
@@ -866,17 +882,14 @@ function CreatureExhibit({ language, ui, creatureId, audioSettings, isMidnight, 
       }
       stopVoiceAudio();
       const audio = new Audio(trackUrl);
+      audio.loop = false;
       audioInstanceRef.current = audio;
       setActiveTrackIndex(index);
       setIsAudioPaused(false);
       audio.play().catch(() => {});
       audio.onended = () => {
-        if (index + 1 < dialogueFiles.length) {
-          handleToggleTrack(index + 1);
-        } else {
-          setActiveTrackIndex(null);
-          setIsAudioPaused(false);
-        }
+        setActiveTrackIndex(null);
+        setIsAudioPaused(false);
       };
     }
   };

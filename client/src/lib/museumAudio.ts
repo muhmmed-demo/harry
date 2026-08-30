@@ -199,12 +199,14 @@ export const creatureAudioFiles: Record<string, string[]> = {
 };
 
 export const creatureClueFiles: Record<string, string> = {
-  niffler: "/sounds/Niffler.clue.mp3.m4a",
-  bowtruckle: "/sounds/bowtruckle.clue.mp3",
-  chimaera: "/sounds/Chimaera._clue.mp3.ogg",
-  dragon: "/sounds/Dragon _clue.mp3.m4a",
-  kelpie: "/sounds/Kelpie._clue.mp3.wav",
-  selkie: "/sounds/Selkie_clue.mp3.wav"
+  niffler: "/audio/clues/niffler.m4a",
+  bowtruckle: "/audio/clues/bowtruckle.mp3",
+  chimaera: "/audio/clues/chimaera.mp3",
+  dragon: "/audio/clues/dragon.m4a",
+  kelpie: "/audio/clues/kelpie.wav",
+  selkie: "/audio/clues/selkie.wav",
+  grindylow: "/audio/clues/grindylow.mp3",
+  occamy: "/audio/clues/occamy.m4a"
 };
 
 let currentVoiceAudio: HTMLAudioElement | null = null;

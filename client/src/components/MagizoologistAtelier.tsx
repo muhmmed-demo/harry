@@ -9,6 +9,13 @@ type Props = {
   onInspectCreature?: (creatureId: CreatureId) => void;
 };
 
+export type UserSubmittedArtwork = ArtworkRecord & {
+  isUserCreated: boolean;
+  status: "pending" | "approved" | "rejected";
+  submittedAt: string;
+  artistName: string;
+};
+
 // Psychological Archetypes for the Magical Oracle Trick
 const PSYCHIC_READINGS = {
   ar: [
@@ -73,8 +80,8 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
   const [isZooming, setIsZooming] = useState(false);
   const imageContainerRef = useRef<HTMLDivElement>(null);
 
-  // User-submitted artworks state
-  const [userArtworks, setUserArtworks] = useState<ArtworkRecord[]>(() => {
+  // User-submitted artworks state with approval status
+  const [userArtworks, setUserArtworks] = useState<UserSubmittedArtwork[]>(() => {
     if (typeof window === "undefined") return [];
     try {
       const saved = localStorage.getItem("hogwarts_user_artworks");
@@ -86,7 +93,7 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
 
   // Ritual modal state
   const [isRitualModalOpen, setIsRitualModalOpen] = useState(false);
-  const [ritualStage, setRitualStage] = useState<"form" | "scanning" | "oracle" | "success">("form");
+  const [ritualStage, setRitualStage] = useState<"form" | "scanning" | "oracle" | "submitted">("form");
   const [newArtTitle, setNewArtTitle] = useState("");
   const [newArtistName, setNewArtistName] = useState("");
   const [newArtWing, setNewArtWing] = useState<"forest" | "water" | "dangerous" | "sky">("forest");
@@ -94,6 +101,12 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
   const [newArtDesc, setNewArtDesc] = useState("");
   const [selectedOracle, setSelectedOracle] = useState<any>(null);
   const [scanProgress, setScanProgress] = useState(0);
+
+  // Admin / Curator Moderation State
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [adminPasscode, setAdminPasscode] = useState("");
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [adminAuthError, setAdminAuthError] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -107,15 +120,18 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     }
   }, [userArtworks]);
 
-  const allArtworks = [...userArtworks, ...artworkRecords];
+  // Public displays ONLY approved user artworks + official artworks
+  const approvedUserArtworks = userArtworks.filter((a) => a.status === "approved");
+  const pendingUserArtworks = userArtworks.filter((a) => a.status === "pending");
+  const allPublicArtworks = [...approvedUserArtworks, ...artworkRecords];
 
   const filteredArtworks = selectedWing === "all"
-    ? allArtworks
+    ? allPublicArtworks
     : selectedWing === "user"
-    ? allArtworks.filter((a) => (a as any).isUserCreated)
+    ? approvedUserArtworks
     : selectedWing === "stained_glass"
-    ? allArtworks.filter((a) => a.isStainedGlass)
-    : allArtworks.filter((a) => a.wing === selectedWing);
+    ? allPublicArtworks.filter((a) => a.isStainedGlass)
+    : allPublicArtworks.filter((a) => a.wing === selectedWing);
 
   const t = language === "ar" ? {
     eyebrow: "مرسم علماء الوحوش السحرية · ARTISTIC HANDS",
@@ -126,10 +142,10 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     water: "جناح الماء",
     dangerous: "جناح الخطورة",
     stained: "الزجاج المعشق",
-    userTab: "لوحات الزوار المبدعين 🎨",
-    addBtn: "✨ خلّد رسمتك في المرسم السحري",
+    userTab: "لوحات الزوار المعتمدة 🎨",
+    addBtn: "✨ أرسل رسمتك للاعتماد في المتحف",
     emptyEaselTitle: "الحامل السحري الشاغر (لوحة إيريسيد)",
-    emptyEaselCopy: "هل رسمت كائناً سحرياً؟ ضع رسمتك هنا؛ الرق السحري سيستشعر هالتك ويكشف بصمتك النفسية!",
+    emptyEaselCopy: "هل رسمت كائناً سحرياً؟ أرسل رسمتك للاعتماد؛ الرق السحري سيستشعر هالتك ويكشف بصمتك النفسية!",
     inspect: "🔍 فحص بعدسة التكبير",
     view3D: "✦ مشاهدة المجسم 3D",
     close: "العودة للمعرض",
@@ -139,19 +155,22 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     wingLabel: "الجناح الأرشيفي:",
     notesLabel: "هوامش المستكشف:",
     returnHall: "العودة إلى بهو المتحف",
+    adminBtn: "🗝️ مكتب أمين المتحف (إدارة ومراجعة اللوحات)",
     // Ritual form texts
     ritualTitle: "طقس التجسيد وقراءة البصمة السحرية",
-    ritualSubtitle: "ارفع رسمتك؛ ستتولى طلاسم هوغوورتس تحليل كيمياء ريشتك وتخليدها في سجلات المتحف.",
+    ritualSubtitle: "ارفع رسمتك؛ ستتولى طلاسم هوغوورتس تحليل كيمياء ريشتك وإرسالها لمكتب أمين المتحف للاعتماد.",
     uploadLabel: "اضغط لاختيار صورة الرسمة اليدوية أو اسحبها هنا",
     titleLabel: "عنوان اللوحة / اسم الكائن:",
     nameLabel: "اسم الفنان / الساحر المستكشف:",
     wingSelectLabel: "ينتمي إلى أي جناح سحري؟",
     descLabel: "ملاحظات كواليس الرسم (اختياري):",
-    beginRitualBtn: "🔮 تفعيل طقس الكشف والتجسيد السحري",
+    beginRitualBtn: "🔮 تفعيل طقس الكشف والتحليل السحري",
     scanningText: "جاري استشعار الذبذبات وقراءة كيمياء الريشة عبر طلاسم الرق...",
     oracleHeading: "✨ كشف البصيرة السحرية للفنان",
-    oracleSealText: "معتمد ومختوم في سجلات الرسامين بهوغوورتس",
-    finishBtn: "🏛️ تعليق اللوحة رسمياً في بهو المرسم",
+    oracleSealText: "أُرسلت لمكتب أمين المتحف للاعتماد الرسمي",
+    finishBtn: "📜 إرسال اللوحة رسمياً لمراجعة أمين الأرشيف",
+    submittedNoticeTitle: "⚜️ تم إرسال رسمتك بنجاح إلى أمين المتحف!",
+    submittedNoticeCopy: "خضعت لوحتك للتحليل النفسي والسحري، وهي الآن في مكتب أمين الأرشيف للمراجعة والاعتماد لضمان نقاء المعروضات قبل تعليقها في بهو المعرض العام.",
   } : {
     eyebrow: "MAGIZOOLOGIST'S ATELIER · ARTISTIC HANDS",
     title: "The Magizoologist's Sketchbook",
@@ -161,10 +180,10 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     water: "WATER WING",
     dangerous: "DANGEROUS WING",
     stained: "STAINED GLASS",
-    userTab: "VISITOR MASTERPIECES 🎨",
-    addBtn: "✨ Enshrine Your Artwork Here",
+    userTab: "APPROVED VISITOR ARTWORKS 🎨",
+    addBtn: "✨ Submit Artwork for Curation",
     emptyEaselTitle: "The Empty Enchanted Easel",
-    emptyEaselCopy: "Have you drawn a magical creature? Present it here; the canvas will read your aura and enshrine it!",
+    emptyEaselCopy: "Have you drawn a magical creature? Submit it here; the canvas reads your aura before dispatching it to the curator!",
     inspect: "🔍 Inspect with Lens",
     view3D: "✦ View 3D Exhibit",
     close: "Back to Gallery",
@@ -174,9 +193,10 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     wingLabel: "ARCHIVAL WING:",
     notesLabel: "FIELD JOURNAL NOTES:",
     returnHall: "RETURN TO HALL",
+    adminBtn: "🗝️ Curator's Office (Art Moderation)",
     // Ritual form texts
     ritualTitle: "The Ritual of Living Canvas & Psychic Reading",
-    ritualSubtitle: "Present your drawing; the ancient runes will analyze your stroke aura and enshrine it in the museum.",
+    ritualSubtitle: "Present your drawing; the ancient runes will analyze your stroke aura and dispatch it for curator verification.",
     uploadLabel: "Click to upload hand-drawn sketch or drag here",
     titleLabel: "Artwork Title / Creature Name:",
     nameLabel: "Artist / Wizard Explorer Name:",
@@ -185,8 +205,10 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     beginRitualBtn: "🔮 Begin Aural Materialization",
     scanningText: "Reading soul frequency and ink chemistry through ancient parchment runes...",
     oracleHeading: "✨ The Oracle's Magizoological Deduction",
-    oracleSealText: "Officially Sealed in Hogwarts Living Archive",
-    finishBtn: "🏛️ Hang Masterpiece in the Atelier",
+    oracleSealText: "Dispatched to Curator's Desk for Final Seal",
+    finishBtn: "📜 Submit to Museum Curator for Approval",
+    submittedNoticeTitle: "⚜️ Dispatched to the Curator's Office!",
+    submittedNoticeCopy: "Your artwork has passed the psychological divination scan and is queued for curator verification before public display.",
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -214,13 +236,11 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     setRitualStage("scanning");
     setScanProgress(0);
 
-    // Pick a psychological archetype based on wizard name or random selection
     const readings = PSYCHIC_READINGS[language];
     const hash = (newArtistName || newArtTitle).split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
     const chosenOracle = readings[hash % readings.length];
     setSelectedOracle(chosenOracle);
 
-    // Scanning progress animation
     let current = 0;
     const interval = setInterval(() => {
       current += 15;
@@ -234,8 +254,8 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
     }, 180);
   };
 
-  const finalizeArtworkPlacement = () => {
-    const customRecord: ArtworkRecord & { isUserCreated: boolean } = {
+  const submitArtworkToCurator = () => {
+    const customRecord: UserSubmittedArtwork = {
       id: `user_art_${Date.now()}` as any,
       title: { ar: newArtTitle, en: newArtTitle },
       creatureName: { ar: `رسمة الساحر: ${newArtistName || "مستكشف مجهول"}`, en: `Masterpiece by: ${newArtistName || "Mysterious Explorer"}` },
@@ -247,25 +267,43 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
       wing: newArtWing,
       image: newArtImage,
       description: {
-        ar: newArtDesc || `${selectedOracle?.personality || "وثيقة بصرية سحرية أُضيفت إلى سجلات المتحف."}`,
-        en: newArtDesc || `${selectedOracle?.personality || "A magical field study permanently sealed into the museum ledger."}`
+        ar: newArtDesc || `${selectedOracle?.personality || "وثيقة بصرية سحرية أُرسلت إلى سجلات المتحف."}`,
+        en: newArtDesc || `${selectedOracle?.personality || "A magical field study dispatched to the museum ledger."}`
       },
       artistNote: {
         ar: `«${selectedOracle?.personality || "ريشة مخلصة لكائنات الطبيعة السحرية."}» — بقلم الساحر/ة ${newArtistName || "ضيف المتحف"}`,
         en: `“${selectedOracle?.personality || "A faithful hand capturing magical essence."}” — By Scholar ${newArtistName || "Honored Guest"}`
       },
-      isUserCreated: true
+      isUserCreated: true,
+      status: "pending",
+      submittedAt: new Date().toLocaleDateString(),
+      artistName: newArtistName || (language === "ar" ? "ساحر زائر" : "Visiting Wizard")
     };
 
     setUserArtworks((prev) => [customRecord, ...prev]);
-    setIsRitualModalOpen(false);
-    setRitualStage("form");
-    setNewArtTitle("");
-    setNewArtistName("");
-    setNewArtImage("");
-    setNewArtDesc("");
-    // Automatically view the newly created masterpiece!
-    setActiveArtwork(customRecord);
+    setRitualStage("submitted");
+  };
+
+  const handleAdminLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Curator Master Passcode: "alohomora" or "hogwarts" or "admin"
+    const clean = adminPasscode.trim().toLowerCase();
+    if (clean === "alohomora" || clean === "hogwarts" || clean === "admin" || clean === "1234") {
+      setIsAdminAuthenticated(true);
+      setAdminAuthError(false);
+    } else {
+      setAdminAuthError(true);
+    }
+  };
+
+  const approveArtwork = (id: string) => {
+    setUserArtworks((prev) =>
+      prev.map((art) => (art.id === id ? { ...art, status: "approved" as const } : art))
+    );
+  };
+
+  const rejectArtwork = (id: string) => {
+    setUserArtworks((prev) => prev.filter((art) => art.id !== id));
   };
 
   return (
@@ -280,22 +318,29 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
           <p className="atelier-subtitle">{t.subtitle}</p>
         </div>
 
-        {/* Action Button & Filter Tabs */}
+        {/* Action Buttons & Filter Tabs */}
         <div className="atelier-top-actions">
-          <button className="atelier-enshrine-cta" onClick={() => setIsRitualModalOpen(true)}>
+          <button className="atelier-enshrine-cta" onClick={() => { setIsRitualModalOpen(true); setRitualStage("form"); }}>
             <span>✨</span>
             <b>{t.addBtn}</b>
             <span>↗</span>
+          </button>
+          <button className="atelier-curator-portal-btn" onClick={() => setIsAdminModalOpen(true)}>
+            <span>🗝️</span>
+            <b>{language === "ar" ? "مكتب أمين المتحف" : "Curator's Desk"}</b>
+            {pendingUserArtworks.length > 0 && (
+              <span className="curator-pending-badge">{pendingUserArtworks.length}</span>
+            )}
           </button>
         </div>
 
         <nav className="atelier-filter-nav" aria-label="Artwork categories">
           <button className={`atelier-filter-btn ${selectedWing === "all" ? "is-active" : ""}`} onClick={() => setSelectedWing("all")}>
-            {t.all} ({allArtworks.length})
+            {t.all} ({allPublicArtworks.length})
           </button>
-          {userArtworks.length > 0 && (
+          {approvedUserArtworks.length > 0 && (
             <button className={`atelier-filter-btn is-user-filter ${selectedWing === "user" ? "is-active" : ""}`} onClick={() => setSelectedWing("user")}>
-              👑 {t.userTab} ({userArtworks.length})
+              👑 {t.userTab} ({approvedUserArtworks.length})
             </button>
           )}
           <button className={`atelier-filter-btn ${selectedWing === "forest" ? "is-active" : ""}`} onClick={() => setSelectedWing("forest")}>
@@ -315,13 +360,13 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
 
       {/* Artworks Grid */}
       <div className="atelier-grid-container">
-        {/* Interactive Empty Easel Card to invite drawing uploads */}
-        <article className="gothic-art-frame empty-easel-card" onClick={() => setIsRitualModalOpen(true)}>
+        {/* Interactive Empty Easel Card */}
+        <article className="gothic-art-frame empty-easel-card" onClick={() => { setIsRitualModalOpen(true); setRitualStage("form"); }}>
           <div className="art-frame-inner empty-easel-inner">
             <div className="empty-easel-visual">
               <span className="empty-easel-icon">🎨</span>
               <i className="floating-magic-feather">🖋️</i>
-              <span className="empty-easel-badge">طقس إيريسيد المسحور</span>
+              <span className="empty-easel-badge">طقس الاعتماد والتوثيق الأرشيفي</span>
             </div>
             <div className="art-caption-box">
               <h2 className="art-piece-title">{t.emptyEaselTitle}</h2>
@@ -345,7 +390,7 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
                 {art.isStainedGlass && <div className="stained-glass-radiance" />}
                 {(art as any).isUserCreated && (
                   <div className="user-masterpiece-ribbon">
-                    <span>👑 {language === "ar" ? "لوحة زائر موثقة" : "Visitor Masterpiece"}</span>
+                    <span>👑 {language === "ar" ? "لوحة زائر معتمدة" : "Curated Masterpiece"}</span>
                   </div>
                 )}
               </div>
@@ -475,7 +520,7 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
         </div>
       )}
 
-      {/* Mind-Blowing Psychological Ritual Modal */}
+      {/* Psychological Ritual & Submission Modal */}
       {isRitualModalOpen && (
         <div className="atelier-modal-lightbox" onClick={() => setIsRitualModalOpen(false)}>
           <div className="atelier-ritual-dialog" onClick={(e) => e.stopPropagation()}>
@@ -612,10 +657,132 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
                 </div>
 
                 <div className="oracle-actions">
-                  <button className="oracle-confirm-btn" onClick={finalizeArtworkPlacement}>
+                  <button className="oracle-confirm-btn" onClick={submitArtworkToCurator}>
                     {t.finishBtn} ✦
                   </button>
                 </div>
+              </div>
+            )}
+
+            {ritualStage === "submitted" && (
+              <div className="ritual-submitted-view">
+                <div className="submitted-seal-glow">⚜️</div>
+                <h2 className="submitted-title">{t.submittedNoticeTitle}</h2>
+                <p className="submitted-copy">{t.submittedNoticeCopy}</p>
+
+                <div className="submitted-art-preview">
+                  <img src={newArtImage} alt="Submitted Artwork" />
+                  <div className="submitted-meta-tag">
+                    <span>🏷️ {newArtTitle}</span>
+                    <span>🧙‍♂️ {newArtistName || "ساحر مستكشف"}</span>
+                  </div>
+                </div>
+
+                <button 
+                  className="submitted-done-btn"
+                  onClick={() => {
+                    setIsRitualModalOpen(false);
+                    setRitualStage("form");
+                    setNewArtTitle("");
+                    setNewArtistName("");
+                    setNewArtImage("");
+                    setNewArtDesc("");
+                  }}
+                >
+                  {language === "ar" ? "العودة إلى المرسم السحري ✦" : "Return to the Atelier ✦"}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Curator & Admin Moderation Modal */}
+      {isAdminModalOpen && (
+        <div className="atelier-modal-lightbox" onClick={() => setIsAdminModalOpen(false)}>
+          <div className="curator-desk-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="atelier-modal-close" onClick={() => setIsAdminModalOpen(false)} aria-label="Close">
+              ✕
+            </button>
+
+            <header className="curator-desk-header">
+              <div className="curator-desk-badge">🗝️ HOGWARTS CURATOR'S OFFICE</div>
+              <h2>{language === "ar" ? "مكتب أمين المتحف ومراجعة اللوحات" : "Curator's Moderation Desk"}</h2>
+              <p>{language === "ar" ? "مراجعة واعتماد لوحات الزوار والتأكد من مطابقتها للمعايير الأرشيفية." : "Review and approve visitor artworks to ensure authenticity and decorum."}</p>
+            </header>
+
+            {!isAdminAuthenticated ? (
+              <form onSubmit={handleAdminLogin} className="curator-login-form">
+                <div className="curator-lock-icon">🔒</div>
+                <label>
+                  <span>{language === "ar" ? "أدخل كلمة سر أمين المتحف (Alohomora):" : "Enter Curator Passkey (Alohomora):"}</span>
+                  <input 
+                    type="password" 
+                    value={adminPasscode} 
+                    onChange={(e) => setAdminPasscode(e.target.value)}
+                    placeholder="Alohomora"
+                    autoFocus 
+                  />
+                </label>
+                {adminAuthError && (
+                  <p className="curator-auth-error">
+                    ⚠️ {language === "ar" ? "التعويذة غير صحيحة! جرب 'alohomora'" : "Invalid passkey! Try 'alohomora'"}
+                  </p>
+                )}
+                <button type="submit" className="curator-login-btn">
+                  {language === "ar" ? "فتح السجلات الإدارية 🗝️" : "Unlock Archive Records 🗝️"}
+                </button>
+              </form>
+            ) : (
+              <div className="curator-records-container">
+                <div className="curator-records-stats">
+                  <span>⏳ {language === "ar" ? "قيد المراجعة:" : "Pending Review:"} <b>{pendingUserArtworks.length}</b></span>
+                  <span>✅ {language === "ar" ? "اللوحات المعتمدة:" : "Approved Masterpieces:"} <b>{approvedUserArtworks.length}</b></span>
+                </div>
+
+                {userArtworks.length === 0 ? (
+                  <div className="curator-empty-records">
+                    <p>{language === "ar" ? "لا توجد لوحات مرسلة من الزوار حالياً." : "No visitor artworks currently in the queue."}</p>
+                  </div>
+                ) : (
+                  <div className="curator-artworks-list">
+                    {userArtworks.map((art) => (
+                      <div key={art.id} className={`curator-item-card status-${art.status}`}>
+                        <div className="curator-item-thumb">
+                          <img src={art.image} alt={art.title[language]} />
+                          <span className={`curator-status-pill status-${art.status}`}>
+                            {art.status === "approved" ? "✅ معتمد" : "⏳ قيد المراجعة"}
+                          </span>
+                        </div>
+
+                        <div className="curator-item-info">
+                          <h3>{art.title[language]}</h3>
+                          <p className="curator-artist-name"><b>🧙‍♂️ الفنان:</b> {art.artistName}</p>
+                          <p className="curator-wing-label"><b>🏛️ الجناح:</b> {art.wing}</p>
+                          <p className="curator-desc-text"><b>📝 الملاحظات:</b> {art.description[language]}</p>
+                          <small className="curator-date-text">📅 تاريخ الإرسال: {art.submittedAt}</small>
+                        </div>
+
+                        <div className="curator-item-actions">
+                          {art.status === "pending" ? (
+                            <>
+                              <button className="curator-approve-btn" onClick={() => approveArtwork(art.id)}>
+                                🟢 {language === "ar" ? "اعتماد ونشر" : "Approve & Publish"}
+                              </button>
+                              <button className="curator-reject-btn" onClick={() => rejectArtwork(art.id)}>
+                                🔴 {language === "ar" ? "رفض وحذف" : "Reject & Expel"}
+                              </button>
+                            </>
+                          ) : (
+                            <button className="curator-delete-btn" onClick={() => rejectArtwork(art.id)}>
+                              🗑️ {language === "ar" ? "إلغاء الاعتماد وحذف" : "Revoke & Delete"}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>

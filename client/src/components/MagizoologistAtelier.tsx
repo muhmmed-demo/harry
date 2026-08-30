@@ -108,7 +108,101 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [adminAuthError, setAdminAuthError] = useState(false);
 
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Magic Effects State
+  const [isEscaping, setIsEscaping] = useState(false);
+  const escapeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const whispersAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Setup Whispers Audio
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const audio = new Audio("/audio/music-v2-restricted-must-not-wake.mp3");
+      audio.loop = true;
+      audio.volume = 0;
+      whispersAudioRef.current = audio;
+    }
+    return () => {
+      if (whispersAudioRef.current) {
+        whispersAudioRef.current.pause();
+        whispersAudioRef.current.src = "";
+      }
+    };
+  }, []);
+
+  const handleArtworkHover = (wing: string) => {
+    if (wing === "dangerous" && whispersAudioRef.current) {
+      whispersAudioRef.current.play().catch(() => {});
+      let vol = whispersAudioRef.current.volume;
+      const fadeIn = setInterval(() => {
+        if (vol < 0.8) {
+          vol = Math.min(0.8, vol + 0.1);
+          if (whispersAudioRef.current) whispersAudioRef.current.volume = vol;
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 100);
+      (whispersAudioRef.current as any)._fadeInterval = fadeIn;
+    }
+  };
+
+  const handleArtworkLeave = (wing: string) => {
+    if (wing === "dangerous" && whispersAudioRef.current) {
+      clearInterval((whispersAudioRef.current as any)._fadeInterval);
+      let vol = whispersAudioRef.current.volume;
+      const fadeOut = setInterval(() => {
+        if (vol > 0.05) {
+          vol = Math.max(0, vol - 0.1);
+          if (whispersAudioRef.current) whispersAudioRef.current.volume = vol;
+        } else {
+          clearInterval(fadeOut);
+          if (whispersAudioRef.current) whispersAudioRef.current.pause();
+        }
+      }, 100);
+    }
+  };
+
+  const playLoudBang = () => {
+    try {
+      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(80, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+      
+      gainNode.gain.setValueAtTime(1.5, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+      
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.5);
+    } catch (e) {
+      console.warn("Audio context not allowed", e);
+    }
+  };
+
+  useEffect(() => {
+    if (activeArtwork && activeArtwork.wing === "dangerous") {
+      const timeout = setTimeout(() => {
+        setIsEscaping(true);
+        playLoudBang();
+      }, 2500 + Math.random() * 2000);
+      escapeTimeoutRef.current = timeout;
+    } else {
+      setIsEscaping(false);
+    }
+    return () => {
+      if (escapeTimeoutRef.current) clearTimeout(escapeTimeoutRef.current);
+      setIsEscaping(false);
+    };
+  }, [activeArtwork]);
+
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -380,7 +474,12 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
         </article>
 
         {filteredArtworks.map((art) => (
-          <article key={art.id} className={`gothic-art-frame ${art.isStainedGlass ? "is-stained-glass" : ""} ${(art as any).isUserCreated ? "is-user-created" : ""}`}>
+          <article 
+            key={art.id} 
+            className={`gothic-art-frame ${art.isStainedGlass ? "is-stained-glass" : ""} ${(art as any).isUserCreated ? "is-user-created" : ""}`}
+            onMouseEnter={() => handleArtworkHover(art.wing)}
+            onMouseLeave={() => handleArtworkLeave(art.wing)}
+          >
             <div className="art-frame-inner">
               <div className="art-image-wrapper" onClick={() => setActiveArtwork(art)}>
                 <img src={art.image} alt={art.title[language]} loading="lazy" />
@@ -436,7 +535,7 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
               {/* Left Side: Big Interactive Artwork Canvas */}
               <div className="atelier-canvas-viewport">
                 <div 
-                  className={`atelier-magnifier-stage ${activeArtwork.isStainedGlass ? "is-stained-radiance" : ""} ${isLumosOn ? "is-lumos-active" : ""}`}
+                  className={`atelier-magnifier-stage ${activeArtwork.isStainedGlass ? "is-stained-radiance" : ""} ${isLumosOn ? "is-lumos-active" : ""} ${isEscaping ? "is-escaping-active" : ""}`}
                   ref={imageContainerRef}
                   onMouseEnter={() => setIsZooming(true)}
                   onMouseLeave={() => setIsZooming(false)}
@@ -447,6 +546,16 @@ export function MagizoologistAtelier({ language, onBack, onInspectCreature }: Pr
                     alt={activeArtwork.title[language]} 
                     className="modal-art-image"
                   />
+                  {isEscaping && (
+                    <div className="dark-magic-particles">
+                      <div className="particle p1"></div>
+                      <div className="particle p2"></div>
+                      <div className="particle p3"></div>
+                      <div className="particle p4"></div>
+                      <div className="particle p5"></div>
+                    </div>
+                  )}
+  
 
                   {/* Circular Magnifying Lens */}
                   {isZooming && (

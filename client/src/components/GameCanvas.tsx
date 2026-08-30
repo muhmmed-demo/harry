@@ -8,7 +8,7 @@ import { MagizoologistAtelier } from "@/components/MagizoologistAtelier";
 import { ForestLivingAtmosphere, SkyLivingAtmosphere, WaterLivingAtmosphere, DangerLivingAtmosphere } from "@/components/LivingAtmosphere";
 import { basiliskMystery, creatureRecords, galleryRecords, type CreatureId, type GalleryId } from "@/data/museumData";
 import { discoverCreature, getForestCreatureState, grantBadge, loadMuseumProgress, saveMuseumProgress, updateForestCreatureState, type MuseumProgress } from "@/lib/museumProgress";
-import { loadAudioSettings, playClockTick, playMuseumEffect, saveAudioSettings, setMuseumMusicTrack, speakMuseumLine, playClueAudio, playGuideAudio, stopVoiceAudio, creatureAudioFiles, type AudioSettings, type MuseumMusicTrack } from "@/lib/museumAudio";
+import { loadAudioSettings, playClockTick, playMuseumEffect, saveAudioSettings, setMuseumMusicTrack, speakMuseumLine, playClueAudio, playGuideAudio, stopVoiceAudio, creatureAudioFiles, creatureClueFiles, type AudioSettings, type MuseumMusicTrack } from "@/lib/museumAudio";
 
 /** Design reminder: Forest Hall stays a cinematic Gothic museum location; discovery cues are physical, sparse, and never HUD-like. Water Wing is an independent submerged realm of living rock, glass-water, and contextual discoveries—not a blue-lit hall. */
 
@@ -993,16 +993,24 @@ function CreatureExhibit({ language, ui, creatureId, audioSettings, isMidnight, 
             </div>
           )}
 
-          {/* Secret Clue if any — STRICTLY HIDDEN UNTIL MIDNIGHT IS ACTIVATED BY CLICKING THE CLOCK */}
-          {isMidnight && creature.clue && (
+          {/* Secret Clue Audio unlocks at midnight to help solve the restricted gate riddle */}
+          {isMidnight && creatureClueFiles[creatureId] && (
             <div className="ledger-clue-box">
               <div className="clue-head">
-                <span>🗝️ {language === "ar" ? "دليل سري مكتشف (تم فكه عند منتصف الليل)" : "Secret Clue (Unlocked at Midnight)"}</span>
+                <span>🗝️ {language === "ar" ? "تلميح الحارس (تم كشفه عند منتصف الليل)" : "Keeper's Clue (Revealed at Midnight)"}</span>
                 <button onClick={() => playClueAudio(audioSettings.voices, creatureId)} className="clue-audio-btn">
-                  🔊 {language === "ar" ? "استمع للغز" : "Listen Clue"}
+                  🔊 {language === "ar" ? "استمع للتلميح الصوتي" : "Listen to Audio Clue"}
                 </button>
               </div>
-              <p>{clueLabels[creature.clue]}</p>
+              {creature.clue && clueLabels[creature.clue] ? (
+                <p>{clueLabels[creature.clue]}</p>
+              ) : (
+                <p className="clue-hint-text" style={{ fontSize: '0.85em', opacity: 0.8, fontStyle: 'italic', marginTop: '8px' }}>
+                  {language === "ar" 
+                    ? "استمع جيداً! قد يحمل هذا التلميح مفتاحاً لمعرفة المخلوق السري المختبئ في الجناح المحظور." 
+                    : "Listen closely! This clue might hold the key to uncovering the secret creature in the Restricted Wing."}
+                </p>
+              )}
             </div>
           )}
 

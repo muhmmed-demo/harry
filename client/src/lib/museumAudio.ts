@@ -226,8 +226,15 @@ export function playGuideAudio(enabled: boolean, trackUrl: string) {
       return;
     }
   }
-  currentGuideAudio = new Audio(trackUrl);
-  currentGuideAudio.play().catch(() => {});
+  const audio = new Audio(trackUrl);
+  audio.loop = false;
+  audio.onended = () => {
+    if (currentGuideAudio === audio) {
+      currentGuideAudio = null;
+    }
+  };
+  currentGuideAudio = audio;
+  audio.play().catch(() => {});
 }
 
 export function playClueAudio(enabled: boolean, creatureId: string) {
@@ -237,8 +244,15 @@ export function playClueAudio(enabled: boolean, creatureId: string) {
     window.speechSynthesis.cancel();
   }
   if (creatureClueFiles[creatureId]) {
-    currentVoiceAudio = new Audio(creatureClueFiles[creatureId]);
-    currentVoiceAudio.play().catch(() => {});
+    const audio = new Audio(creatureClueFiles[creatureId]);
+    audio.loop = false;
+    audio.onended = () => {
+      if (currentVoiceAudio === audio) {
+        currentVoiceAudio = null;
+      }
+    };
+    currentVoiceAudio = audio;
+    audio.play().catch(() => {});
   }
 }
 
@@ -252,8 +266,15 @@ export function speakMuseumLine(enabled: boolean, text: string, language: "ar" |
   if (creatureId && creatureAudioFiles[creatureId] && creatureAudioFiles[creatureId].length > 0) {
     const files = creatureAudioFiles[creatureId];
     const randomFile = files[0];
-    currentVoiceAudio = new Audio(randomFile);
-    currentVoiceAudio.play().catch(() => {});
+    const audio = new Audio(randomFile);
+    audio.loop = false;
+    audio.onended = () => {
+      if (currentVoiceAudio === audio) {
+        currentVoiceAudio = null;
+      }
+    };
+    currentVoiceAudio = audio;
+    audio.play().catch(() => {});
     return;
   }
 

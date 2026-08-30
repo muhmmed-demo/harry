@@ -882,17 +882,14 @@ function CreatureExhibit({ language, ui, creatureId, audioSettings, isMidnight, 
       }
       stopVoiceAudio();
       const audio = new Audio(trackUrl);
+      audio.loop = false;
       audioInstanceRef.current = audio;
       setActiveTrackIndex(index);
       setIsAudioPaused(false);
       audio.play().catch(() => {});
       audio.onended = () => {
-        if (index + 1 < dialogueFiles.length) {
-          handleToggleTrack(index + 1);
-        } else {
-          setActiveTrackIndex(null);
-          setIsAudioPaused(false);
-        }
+        setActiveTrackIndex(null);
+        setIsAudioPaused(false);
       };
     }
   };

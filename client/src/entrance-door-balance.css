@@ -1,0 +1,119 @@
+/* Design reminder: The Entrance Hall is the institutional anchor—Grand Clock and central door lead; wing doors remain compact, physical side architecture. */
+.atlas-hero {
+  background-image: url("/images/entrance-hall-active.png") !important;
+  background-position: center;
+}
+
+.forest-entrance,
+.sky-entrance,
+.water-entrance,
+.danger-entrance {
+  z-index: 12;
+  overflow: visible;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+}
+
+.forest-entrance { left: 25.5%; top: 52%; width: 7.7%; height: 23%; transform: none; }
+.sky-entrance { left: 8.4%; top: 35%; width: 7.1%; height: 23%; }
+.water-entrance { left: 81.5%; right: auto; top: 52%; width: 7.7%; height: 23%; }
+.danger-entrance { left: 68.3%; top: 52%; width: 7.7%; height: 23%; }
+
+.forest-entrance::before,
+.sky-entrance::before,
+.water-entrance::before,
+.danger-entrance::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  clip-path: polygon(50% 0, 72% 8%, 91% 29%, 100% 100%, 0 100%, 9% 29%, 28% 8%);
+  background:
+    linear-gradient(90deg, rgba(15,16,15,.98) 0 10%, rgba(87,84,70,.94) 11% 17%, rgba(4,11,13,.98) 18% 82%, rgba(87,84,70,.94) 83% 89%, rgba(15,16,15,.98) 90%),
+    repeating-linear-gradient(0deg, transparent 0 .52rem, rgba(205,193,156,.12) .54rem .59rem);
+  box-shadow: inset 0 0 0 1px rgba(175,163,125,.36), inset 0 -1rem 1.35rem rgba(0,0,0,.86), 0 .32rem .82rem rgba(0,0,0,.38);
+}
+
+.forest-entrance::after,
+.sky-entrance::after,
+.water-entrance::after,
+.danger-entrance::after {
+  content: "";
+  position: absolute;
+  inset: 11% 20% 6%;
+  z-index: -1;
+  display: block;
+  clip-path: polygon(50% 0, 74% 13%, 86% 35%, 86% 100%, 14% 100%, 14% 35%, 26% 13%);
+  border: 1px solid rgba(202,185,140,.28);
+  box-shadow: inset 0 0 1.1rem rgba(0,0,0,.85);
+}
+
+.forest-entrance::after { background: radial-gradient(ellipse at 50% 20%, rgba(89,149,105,.35), transparent 27%), linear-gradient(180deg, #14271c, #030a09 75%); }
+.sky-entrance::after { background: radial-gradient(ellipse at 50% 16%, rgba(120,178,213,.32), transparent 28%), linear-gradient(180deg, #102740, #03080f 75%); }
+.water-entrance::after { background: radial-gradient(ellipse at 50% 16%, rgba(77,190,197,.35), transparent 27%), linear-gradient(180deg, #0c3540, #02090e 75%); }
+.danger-entrance::after { background: radial-gradient(ellipse at 50% 16%, rgba(177,93,63,.25), transparent 28%), linear-gradient(180deg, #321b1b, #090606 75%); }
+
+.forest-entrance > span,
+.sky-entrance > span,
+.water-entrance > span,
+.danger-entrance > span {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: -1.1rem;
+  width: max-content;
+  max-width: 8rem;
+  transform: translateX(-50%);
+  margin: 0;
+  border: 1px solid rgba(201,169,106,.48);
+  border-inline-start: 2px solid #c9a96a;
+  background: rgba(7,10,11,.78);
+  padding: .18rem .27rem;
+  color: #d8c58e;
+  font: 700 clamp(.31rem,.43vw,.45rem)/1.15 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: .06em;
+  text-align: center;
+  text-shadow: 0 .08rem .28rem #000;
+  white-space: normal;
+}
+
+.forest-entrance > i,
+.sky-entrance > i,
+.water-entrance > i,
+.danger-entrance > i {
+  z-index: 3;
+  left: 50%;
+  bottom: 10%;
+  width: .24rem;
+  height: .24rem;
+  transform: translateX(-50%);
+  border-color: #c9a96a;
+  box-shadow: 0 0 .52rem rgba(201,169,106,.6);
+}
+
+.forest-entrance:hover::before,
+.forest-entrance:focus-visible::before,
+.sky-entrance:hover::before,
+.sky-entrance:focus-visible::before,
+.water-entrance:hover::before,
+.water-entrance:focus-visible::before,
+.danger-entrance:hover::before,
+.danger-entrance:focus-visible::before { box-shadow: inset 0 0 0 1px rgba(237,213,151,.65), inset 0 0 1.2rem rgba(201,169,106,.2), inset 0 -1rem 1.35rem rgba(0,0,0,.86), 0 .32rem .82rem rgba(0,0,0,.38); }
+
+@media (max-width: 860px) {
+  .mobile-wide-frame .atlas-hero { background-image: url("/images/entrance-hall-mobile-active.png") !important; background-position: center; }
+  .forest-entrance { left: 21%; top: 53%; width: 17%; height: 20%; }
+  .sky-entrance { left: 5.5%; top: 36%; width: 15%; height: 19%; }
+  .water-entrance { left: 69%; right: auto; top: 53%; width: 17%; height: 20%; }
+  .danger-entrance { left: 51%; top: 54%; width: 17%; height: 20%; }
+  .forest-entrance > span,
+  .sky-entrance > span,
+  .water-entrance > span,
+  .danger-entrance > span { top: -.9rem; max-width: 4.9rem; padding: .13rem .18rem; font-size: .28rem; line-height: 1.15; }
+  .forest-entrance > i,
+  .sky-entrance > i,
+  .water-entrance > i,
+  .danger-entrance > i { transform: translateX(-50%) scale(.75); }
+}

@@ -1,0 +1,105 @@
+/* Final composition: the left installation stays visible; the quiz booth sits beside it, and the clock becomes the only cinematic close-up. */
+.booth-zone {
+  inset-inline-end: auto;
+  inset-inline-start: auto;
+  left: 8.5%;
+  right: auto;
+  top: 51%;
+  width: 10.8rem;
+  min-height: 8.7rem;
+}
+.booth-structure { height: 4.65rem; }
+.booth-zone::before { top: 4.42rem; height: .62rem; }
+.booth-zone::after { top: 4.95rem; height: 1rem; }
+.booth-structure::before { top: -.5rem; height: .95rem; }
+.booth-structure::after { inset: .62rem .82rem 1.22rem; }
+.booth-structure strong { bottom: .6rem; width: 1rem; height: 1rem; }
+.booth-callout { width: 94%; margin-top: 6rem; padding: .44rem .52rem; }
+.booth-callout h2 { margin: .1rem 0; font-size: .76rem; }
+.booth-callout > span { font-size: .45rem; }
+.booth-callout button { margin-top: .25rem; font-size: .49rem; }
+.booth-callout button i { width: .84rem; height: .84rem; }
+.booth-callout::after { height: 2.1rem; }
+
+/* In the ordinary hall, no artificial clock hands are visible. */
+.clock-aura { opacity: 0; transition: opacity .3s ease, transform 2.7s cubic-bezier(.23,1,.32,1); }
+.clock-hotspot { width: 10rem; height: 10rem; }
+.clock-hotspot i { opacity: .52; animation: clock-prompt 2.4s ease-in-out infinite; }
+.clock-hotspot:hover i, .clock-hotspot:focus-visible i { opacity: 1; animation: none; }
+.clock-hotspot:hover span, .clock-hotspot:focus-visible span { opacity: 1 !important; transform: translate(-50%, 0) !important; }
+.clock-hotspot span { top: 67%; z-index: 4; font-size: .56rem; padding: .38rem .62rem; }
+.clock-hover-preview .clock-hotspot span { opacity: 1 !important; transform: translate(-50%, 0) !important; }
+.clock-hover-preview .clock-hotspot i { opacity: 1; animation: none; }
+@keyframes clock-prompt { 50% { opacity: .9; box-shadow: 0 0 0 7px rgba(183,115,50,.04), 0 0 14px rgba(235,181,82,.38); } }
+.clock-hotspot span { content-visibility: auto; }
+
+/* The click moves the whole camera into the clock and exposes moving inner-dial hands only for the close-up. */
+.atlas-root.clock-closeup .atlas-hero {
+  transform-origin: 50.08% 22.2%;
+  transform: scale(3.45);
+  filter: brightness(1.1) contrast(1.08) saturate(.96);
+  transition-duration: 1.5s;
+}
+  .atlas-root.clock-closeup .atlas-wash { background: radial-gradient(circle at 50.08% 22.2%, rgba(4,7,11,.08), rgba(3,7,11,.8) 65%); }
+.atlas-root.clock-closeup .atlas-header,
+.atlas-root.clock-closeup .atlas-intro,
+.atlas-root.clock-closeup .booth-zone,
+.atlas-root.clock-closeup .path-rail { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity .32s ease, visibility .32s ease; }
+.atlas-root.clock-closeup .clock-aura {
+  z-index: 12;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(4.2);
+}
+.atlas-root.clock-closeup .clock-aura .clock-hour,
+.atlas-root.clock-closeup .clock-aura .clock-minute {
+  transform: translateX(-50%) rotate(0deg);
+  box-shadow: 0 0 13px rgba(255,221,146,.95);
+}
+.atlas-root.clock-closeup .clock-hotspot { pointer-events: none; }
+.atlas-root.clock-closeup .clock-hotspot span,
+.atlas-root.clock-closeup .clock-hotspot i { opacity: 0; }
+
+@media (max-width: 860px) {
+  .mobile-wide-frame {
+    min-height: 100svh;
+    display: block;
+    background: #070c12;
+  }
+  .mobile-wide-frame .atlas-root {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 100svh;
+    min-height: 100svh;
+    transform: none;
+  }
+  .mobile-wide-frame .atlas-hero {
+    background-image: url("/images/entrance-hall-mobile-active.png") !important;
+    background-position: center;
+    background-size: cover;
+  }
+  .mobile-wide-frame .atlas-header { padding: 1rem; }
+  .mobile-wide-frame .atlas-brand img { width: 2.25rem; height: 2.25rem; }
+  .mobile-wide-frame .atlas-brand strong { font-size: .95rem; }
+  .mobile-wide-frame .audio-pill { display: none; }
+  .mobile-wide-frame .atlas-nav { gap: .22rem; }
+  .mobile-wide-frame .atlas-nav > button { padding: .5rem .55rem; font-size: .6rem; }
+  .mobile-wide-frame .language-switch button { padding: .36rem .46rem; }
+  .mobile-wide-frame .atlas-intro { top: 18%; bottom: auto; inset-inline-start: 1rem; width: 9rem; padding-inline-start: .6rem; }
+  .mobile-wide-frame .atlas-intro h1 { font-size: 1.08rem; }
+  .mobile-wide-frame .enter-button { display: inline-flex; font-size: .5rem; }
+  .mobile-wide-frame .path-rail { display: none; }
+  .mobile-wide-frame .clock-aura { top: 22%; width: 7.1rem; height: 7.1rem; }
+  .mobile-wide-frame .clock-hotspot { top: 22%; width: 8.4rem; height: 8.4rem; }
+  .mobile-wide-frame .clock-hotspot span { font-size: .5rem; }
+  .mobile-wide-frame .booth-zone { inset-inline-start: auto; left: 6%; right: auto; top: 57%; width: 8.1rem; min-height: 7.3rem; }
+  .mobile-wide-frame .booth-structure { height: 4.35rem; }
+  .mobile-wide-frame .booth-zone::before { top: 4.15rem; }
+  .mobile-wide-frame .booth-zone::after { top: 4.6rem; }
+  .mobile-wide-frame .booth-callout { margin-top: 5.45rem; padding: .42rem .48rem; }
+  .mobile-wide-frame .booth-callout h2 { font-size: .7rem; }
+  .mobile-wide-frame .booth-callout p { display: none; }
+  .mobile-wide-frame .booth-callout button { font-size: .44rem; }
+  .atlas-root.clock-closeup .atlas-hero { transform: scale(3.25); }
+  .atlas-root.clock-closeup .clock-aura { transform: translate(-50%, -50%) scale(3.25); }
+}

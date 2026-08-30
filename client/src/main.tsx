@@ -1,0 +1,20 @@
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./index.css";
+import "./clock-transition.css";
+import "./museum-entry.css";
+import "./clock-closeup.css";
+import "./museum-navigation.css";
+import "./water-hall.css";
+import "./water-hall-redesign.css";
+import "./water-wing-realm.css";
+import "./water-integration-fix.css";
+import "./sky-wing.css";
+import "./danger-wing.css";
+import "./restricted-wing.css";
+import "./museum-intro.css";
+import "./museum-intro-mobile.css";
+import "./entrance-mobile-repair.css";
+import "./museum-top-tabs.css";
+
+createRoot(document.getElementById("root")!).render(<App />);

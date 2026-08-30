@@ -1,0 +1,296 @@
+/* Water Wing Stylesheet - Submerged Realm & Spatial Waypoints */
+
+.water-hall-location {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  overflow: hidden;
+  isolation: isolate;
+  background: #020e16;
+  animation: water-transition-in 0.78s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.water-hall-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -6;
+  background-image: url("/images/water-hall-ancient-temple-fallback.webp") !important;
+  background-position: center;
+  opacity: 0.92;
+  filter: brightness(0.65) saturate(0.85) hue-rotate(8deg) contrast(1.1);
+  transform: scale(1.04);
+}
+
+.water-hall-depth {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  background: radial-gradient(ellipse at 50% 30%, rgba(20, 110, 130, 0.25), transparent 45%),
+    linear-gradient(90deg, rgba(1, 10, 16, 0.7) 0%, transparent 35%, rgba(1, 10, 16, 0.7) 100%),
+    linear-gradient(0deg, rgba(1, 9, 14, 0.85) 0%, transparent 50%);
+}
+
+.water-light-rays {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.water-light-rays i {
+  position: absolute;
+  top: -10%;
+  width: 1px;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(120, 230, 220, 0.4), transparent);
+  filter: blur(4px);
+  transform-origin: top;
+}
+.water-light-rays i:nth-child(1) { left: 25%; transform: rotate(18deg); width: 8vw; }
+.water-light-rays i:nth-child(2) { left: 50%; transform: rotate(-5deg); width: 12vw; }
+.water-light-rays i:nth-child(3) { right: 20%; transform: rotate(-22deg); width: 10vw; }
+
+.water-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.water-bubbles i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(160, 240, 230, 0.5);
+  box-shadow: 0 0 8px rgba(160, 240, 230, 0.7);
+  animation: bubble-rise 7s linear infinite;
+}
+
+.water-bubbles i:nth-child(1) { left: 12%; bottom: 5%; animation-duration: 9s; }
+.water-bubbles i:nth-child(2) { left: 28%; bottom: 2%; animation-duration: 7s; }
+.water-bubbles i:nth-child(3) { left: 45%; bottom: 8%; animation-duration: 11s; }
+.water-bubbles i:nth-child(4) { left: 62%; bottom: 4%; animation-duration: 8s; }
+.water-bubbles i:nth-child(5) { left: 78%; bottom: 6%; animation-duration: 10s; }
+.water-bubbles i:nth-child(n+6) { left: calc((var(--n, 7) * 7%) + 8%); }
+
+@keyframes bubble-rise {
+  from { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.8; }
+  to { transform: translateY(-90vh) scale(1.2); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   WATER SPATIAL WAYPOINTS
+   ───────────────────────────────────────────────────────────── */
+.water-waypoints-container {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.water-spatial-waypoint {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+/* Strategic coordinates */
+.water-point-merperson {
+  top: 22%;
+  left: 8%;
+}
+
+.water-point-grindylow {
+  top: 26%;
+  right: 8%;
+}
+
+.water-point-selkie {
+  top: 58%;
+  left: 8%;
+}
+
+.water-point-kelpie {
+  top: 60%;
+  right: 8%;
+}
+
+/* Beacon Orb */
+.water-beacon-orb {
+  position: relative;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.water-beacon-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 210, 220, 0.45) 0%, rgba(20, 110, 130, 0.15) 60%, transparent 80%);
+  border: 1px solid rgba(120, 230, 235, 0.6);
+  box-shadow: 0 0 15px rgba(90, 210, 220, 0.35);
+  transition: all 0.25s ease;
+  animation: water-beacon-pulse 3s infinite ease-in-out;
+}
+
+@keyframes water-beacon-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 25px rgba(90, 210, 220, 0.6); }
+}
+
+.water-beacon-glyph {
+  position: relative;
+  z-index: 2;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* Plaque Card */
+.water-plaque-card {
+  width: min(18rem, 28vw);
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(3, 16, 26, 0.92) 0%, rgba(8, 30, 44, 0.88) 100%);
+  border: 1px solid rgba(120, 215, 225, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 0 15px rgba(120, 215, 225, 0.05);
+  backdrop-filter: blur(16px);
+  text-align: start;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.water-plaque-tag {
+  color: #7ee2df;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.water-plaque-title {
+  color: #e6f9f8;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.water-plaque-detail {
+  color: #a8d5db;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 0.15rem 0 0.3rem 0;
+}
+
+.water-plaque-prompt {
+  color: #7ee2df;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Hover & Focus */
+.water-spatial-waypoint:hover,
+.water-spatial-waypoint:focus-visible,
+.water-spatial-waypoint.is-hovered {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.water-spatial-waypoint:hover .water-plaque-card,
+.water-spatial-waypoint:focus-visible .water-plaque-card,
+.water-spatial-waypoint.is-hovered .water-plaque-card {
+  border-color: #a4f5f0;
+  background: linear-gradient(135deg, rgba(6, 26, 40, 0.95) 0%, rgba(14, 44, 62, 0.92) 100%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(90, 210, 220, 0.4);
+}
+
+.water-spatial-waypoint:hover .water-plaque-prompt,
+.water-spatial-waypoint.is-hovered .water-plaque-prompt {
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.water-spatial-waypoint:hover .water-beacon-glow,
+.water-spatial-waypoint.is-hovered .water-beacon-glow {
+  transform: scale(1.25);
+  box-shadow: 0 0 30px rgba(120, 230, 235, 0.85);
+  border-color: #fff;
+}
+
+/* Return Button */
+.water-return {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 25;
+  border: 1px solid rgba(120, 215, 225, 0.6);
+  background: rgba(3, 16, 26, 0.85);
+  padding: 0.65rem 1.1rem;
+  color: #7ee2df;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.water-return:hover {
+  background: rgba(90, 210, 220, 0.2);
+  border-color: #a4f5f0;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+@keyframes water-transition-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 1024px) {
+  .water-plaque-card { width: min(16rem, 42vw); padding: 0.6rem 0.8rem; }
+  .water-plaque-title { font-size: 1rem; }
+  .water-plaque-detail { font-size: 0.72rem; }
+}
+
+@media (max-width: 768px) {
+  .water-waypoints-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 5rem 1rem 4rem 1rem;
+    overflow-y: auto;
+    position: relative;
+    height: 100vh;
+  }
+  .water-spatial-waypoint {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100%;
+  }
+  .water-plaque-card {
+    width: 100%;
+  }
+}

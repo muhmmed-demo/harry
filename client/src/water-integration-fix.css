@@ -1,0 +1,51 @@
+/* Water integration repair: the Water Wing is a full-viewport destination and its entrance is a recessed wet-stone aperture in the Entrance Hall wall—not a freestanding panel. */
+
+html.museum-water-active,
+body.museum-water-active { overflow: hidden; overscroll-behavior: none; height: 100%; }
+
+/* The journey replaces the hall in place. Fixed positioning prevents mobile browsers from placing it after the Hall's tall document flow. */
+.atlas-root.water-opening .water-transition-scene,
+.atlas-root.water-corridor .water-transition-scene,
+.atlas-root.water-returning .water-transition-scene,
+.atlas-root.water-wing .water-hall-location {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+.atlas-root.water-wing .water-hall-location button { touch-action: manipulation; }
+
+/* The doorway is baked into the Entrance Hall artwork; this button is now an invisible architectural hit target rather than a separate visual layer. */
+.water-entrance {
+  right: 4.4%;
+  left: auto;
+  top: 20%;
+  width: 16.2%;
+  height: 65.2%;
+  overflow: visible;
+  isolation: auto;
+}
+.water-entrance::before,
+.water-entrance::after { display: none; }
+.water-entrance > span { top: -.95rem; color: #c9a96a; font-size: clamp(.38rem,.5vw,.52rem); letter-spacing: .11em; }
+.water-entrance > i { bottom: 8%; border-color: #c9a96a; box-shadow: 0 0 .56rem rgba(201,169,106,.56); }
+.water-entrance:hover > span,
+.water-entrance:focus-visible > span { color: #f0d99d; text-shadow: 0 0 .8rem rgba(201,169,106,.48); }
+.water-entrance:hover > i,
+.water-entrance:focus-visible > i { box-shadow: 0 0 1rem rgba(201,169,106,.85); }
+
+@media (max-width: 860px) {
+  .mobile-wide-frame .atlas-hero { background-image: url("/images/entrance-hall-mobile-water-wing-integrated.png") !important; }
+  .water-entrance { right: 12%; top: 42%; width: 22%; height: 36%; }
+  .water-entrance > span { top: -.82rem; font-size: .32rem; white-space: nowrap; }
+  .water-entrance > i { bottom: 7%; transform: translateX(-50%) scale(.78); }
+  .atlas-root.water-opening .water-transition-scene,
+  .atlas-root.water-corridor .water-transition-scene,
+  .atlas-root.water-returning .water-transition-scene,
+  .atlas-root.water-wing .water-hall-location { height: 100svh; min-height: 100svh; }
+}

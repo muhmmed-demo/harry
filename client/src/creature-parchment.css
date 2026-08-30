@@ -1,0 +1,284 @@
+﻿/* creature-parchment.css - Exact reproduction of classical parchment archive exhibit */
+
+.creature-exhibit-cinematic {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #06090f;
+}
+
+.creature-exhibit-cinematic .exhibit-backdrop {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: brightness(0.4) saturate(0.9);
+  z-index: 1;
+}
+
+.cinematic-model-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+}
+
+.cinematic-model-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* Top Right Cinematic Scene Header */
+.cinematic-scene-header {
+  position: absolute;
+  top: 2rem;
+  inset-inline-end: 2.5rem;
+  z-index: 20;
+  text-align: end;
+  pointer-events: none;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.scene-eyebrow {
+  display: block;
+  color: #dfba73;
+  font-family: 'Cinzel', 'Noto Naskh Arabic', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.3rem;
+}
+
+.scene-title {
+  color: #faebd0;
+  font-family: 'Noto Naskh Arabic', 'Cinzel', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem 0;
+  line-height: 1.1;
+}
+
+.scene-hint {
+  color: #bfa57c;
+  font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.82rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Bottom Controls */
+.cinematic-bottom-controls {
+  position: absolute;
+  bottom: 2rem;
+  inset-inline-end: 2.5rem;
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.gold-toggle-btn, .gold-action-btn, .gold-clue-btn, .gold-back-btn {
+  padding: 0.65rem 1.15rem;
+  background: rgba(14, 20, 28, 0.85);
+  border: 1px solid rgba(220, 180, 100, 0.45);
+  color: #fae4b5;
+  font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.gold-toggle-btn:hover, .gold-action-btn:hover, .gold-clue-btn:hover, .gold-back-btn:hover {
+  background: rgba(220, 180, 100, 0.25);
+  border-color: #f3ca65;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Left Antique Parchment Card */
+.parchment-creature-card {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  inset-inline-start: 1.5rem;
+  width: min(26rem, 92vw);
+  max-height: calc(100vh - 3rem);
+  background: linear-gradient(145deg, #cba157 0%, #ba8e45 100%);
+  color: #241607;
+  z-index: 50;
+  padding: 1.5rem 1.65rem;
+  border-radius: 4px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.85), inset 0 0 40px rgba(110,75,20,0.25);
+  border: 2px solid rgba(130,90,30,0.4);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #7d5823 rgba(0,0,0,0.1);
+}
+
+.parchment-creature-card::-webkit-scrollbar {
+  width: 6px;
+}
+.parchment-creature-card::-webkit-scrollbar-thumb {
+  background-color: #7d5823;
+  border-radius: 3px;
+}
+
+.parchment-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.parchment-close-btn {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid rgba(60, 40, 15, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #241607;
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s ease;
+}
+
+.parchment-close-btn:hover {
+  background: rgba(60, 40, 15, 0.15);
+  transform: scale(1.05);
+}
+
+.parchment-badge {
+  font-family: 'Cairo', 'Noto Naskh Arabic', serif;
+  font-size: 0.76rem;
+  color: #4a3014;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.parchment-title-block {
+  text-align: center;
+  margin-bottom: 1.15rem;
+}
+
+.parchment-latin-title {
+  font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  font-size: 2.35rem;
+  letter-spacing: 0.22em;
+  color: #1a0f04;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.25);
+}
+
+.parchment-arabic-subtitle {
+  display: block;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-style: italic;
+  font-size: 1.18rem;
+  color: #4f3416;
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+.parchment-data-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.parchment-row {
+  padding: 0.65rem 0;
+  border-top: 1px solid rgba(80, 50, 18, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: start;
+}
+
+.row-label {
+  font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+  font-size: 0.73rem;
+  color: #63431e;
+  font-weight: 600;
+}
+
+.row-value {
+  font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+  font-size: 1.05rem;
+  color: #1a0f04;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.parchment-quote {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-inline-start: 3px solid #5a3a16;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #2b1a08;
+  line-height: 1.5;
+}
+
+.parchment-clue-box {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  background: rgba(140, 50, 30, 0.15);
+  border: 1px dashed #8a3420;
+  border-radius: 3px;
+  color: #3b140c;
+  font-size: 0.85rem;
+}
+
+.parchment-clue-box span {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.parchment-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(80, 50, 18, 0.25);
+}
+
+.parchment-audio-btn, .parchment-source-link {
+  padding: 0.55rem 0.9rem;
+  background: rgba(50, 30, 10, 0.15);
+  border: 1px solid rgba(60, 40, 15, 0.4);
+  color: #241607;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+}
+
+.parchment-audio-btn:hover, .parchment-source-link:hover {
+  background: rgba(50, 30, 10, 0.25);
+  transform: translateY(-1px);
+}

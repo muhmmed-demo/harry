@@ -1,0 +1,226 @@
+/* Dangerous Wing design reminder: a refined magical museum containment system—dark stone, aged bronze, warded glass and partial evidence, never a prison, zoo, sci-fi lab or horror HUD. */
+html.museum-danger-active,body.museum-danger-active{overflow:hidden;overscroll-behavior:none;height:100%}
+.danger-entrance{position:absolute;z-index:1;left:58%;top:8%;width:18%;height:72%;padding:0;border:0;background:transparent;color:#d6c08a;cursor:pointer}.danger-entrance>span{position:absolute;left:50%;top:17%;transform:translateX(-50%);width:max-content;max-width:82%;border:1px solid rgba(203,170,105,.52);border-inline-start:3px solid #c9a96a;background:linear-gradient(100deg,rgba(7,10,12,.8),rgba(70,42,22,.35));padding:.25rem .38rem;color:#e6cf99;font:700 clamp(.34rem,.48vw,.5rem)/1 Manrope,"Noto Sans Arabic",sans-serif;letter-spacing:.09em;text-shadow:0 .12rem .35rem #030506;box-shadow:inset 0 0 0 1px rgba(236,207,138,.06)}.danger-entrance>i{position:absolute;left:50%;top:42%;width:.3rem;height:.3rem;transform:translateX(-50%);border:1px solid #d4b36c;border-radius:50%;box-shadow:0 0 .75rem rgba(214,174,91,.55)}.danger-entrance:hover>span,.danger-entrance:focus-visible>span{color:#fff0bc;border-color:#efd28d}.danger-entrance:hover>i,.danger-entrance:focus-visible>i{box-shadow:0 0 1.25rem rgba(237,197,104,.9)}.danger-entrance:focus-visible{outline:1px solid rgba(241,211,143,.8);outline-offset:.25rem}
+.atlas-root.danger-opening .danger-transition-scene,.atlas-root.danger-corridor .danger-transition-scene,.atlas-root.danger-returning .danger-transition-scene,.atlas-root.danger-wing .danger-wing-location{position:fixed;z-index:90;inset:0;width:100vw;height:100dvh;min-height:100svh;overflow:hidden;overscroll-behavior:none;touch-action:none}.atlas-root.danger-wing .danger-wing-location button{touch-action:manipulation}
+.danger-transition-scene{background:#101418;color:#f1deb0;animation:danger-scene-in .65s cubic-bezier(.23,1,.32,1) both}.danger-transition-image{position:absolute;inset:-5%;z-index:-2;background:url("/images/danger-wing-containment-threshold.png") center/cover no-repeat;filter:brightness(.48) saturate(.78);animation:danger-passage-forward 1.65s cubic-bezier(.23,1,.32,1) both}.phase-corridor .danger-transition-image{filter:brightness(.72) saturate(.82)}.phase-returning .danger-transition-image{animation-direction:reverse;filter:brightness(.58) saturate(.72)}.danger-transition-vignette{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(202,160,85,.12),transparent 30%),linear-gradient(90deg,rgba(3,5,7,.72),transparent 38%,rgba(3,5,7,.62)),linear-gradient(0deg,rgba(2,4,6,.78),transparent 56%)}.danger-transition-scene p{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);color:#e9d39a;font:700 .58rem/1 Manrope,"Noto Sans Arabic",sans-serif;letter-spacing:.17em;text-shadow:0 .14rem .65rem #000;white-space:nowrap}
+.danger-wing-location{position:absolute;inset:0;z-index:18;overflow:hidden;isolation:isolate;color:#e9d8ad;background:#11161a;animation:danger-scene-in .78s cubic-bezier(.23,1,.32,1) both}.danger-hall-scene{position:absolute;inset:0;z-index:-6;background:url("/images/danger-wing-containment-observatory.png") center/cover no-repeat;filter:saturate(.78) contrast(1.05)}.danger-hall-vignette{position:absolute;inset:0;z-index:-5;background:radial-gradient(ellipse at 50% 46%,rgba(223,184,107,.12),transparent 27%),linear-gradient(90deg,rgba(2,5,7,.72),transparent 35%,rgba(4,8,11,.34) 68%,rgba(2,4,6,.66)),linear-gradient(0deg,rgba(2,4,6,.75),transparent 54%,rgba(2,4,7,.23))}.danger-wing-location::before{content:"";position:absolute;inset:.8rem;z-index:-1;border:1px solid rgba(205,170,103,.26);box-shadow:inset 0 0 4rem rgba(219,183,113,.06);pointer-events:none}
+.danger-containment-machine{position:absolute;left:50%;top:19%;z-index:1;width:16rem;height:7rem;transform:translate(-50%,-50%);pointer-events:none}.danger-containment-machine i{position:absolute;inset:0;border:1px solid rgba(210,174,101,.46);border-radius:50%;transform:rotate(-16deg);box-shadow:0 0 1.1rem rgba(175,202,209,.14);animation:danger-ring-turn 25s linear infinite}.danger-containment-machine i:nth-child(2){transform:rotate(24deg) scale(.72,1.34);animation-direction:reverse;animation-duration:18s}.danger-containment-machine i:nth-child(3){transform:scale(1.16,.56);animation-duration:31s}.danger-containment-machine b{position:absolute;left:50%;top:50%;width:.72rem;height:.72rem;transform:translate(-50%,-50%);border:1px solid #d8b76e;border-radius:50%;background:radial-gradient(circle,#fff0b8 0 8%,#b07437 34%,#19242a 70%);box-shadow:0 0 1rem rgba(232,195,107,.7)}
+.danger-protection-platform{position:absolute;left:50%;bottom:13%;z-index:1;width:15rem;height:5.5rem;transform:translateX(-50%);pointer-events:none}.danger-protection-platform i{position:absolute;left:50%;top:50%;width:100%;height:58%;transform:translate(-50%,-50%) rotate(-3deg);border:1px solid rgba(209,176,105,.45);border-radius:50%;box-shadow:0 0 1.4rem rgba(167,207,218,.12),inset 0 0 1rem rgba(201,155,82,.08)}.danger-protection-platform i:nth-child(2){width:74%;height:39%;border-color:rgba(159,209,221,.4);animation:danger-ward-breathe 4.5s ease-in-out infinite}.danger-protection-platform i:nth-child(3){width:42%;height:22%;border-color:rgba(220,178,99,.46)}
+.danger-glass-barriers,.danger-chain-traces,.danger-evidence,.danger-fog{position:absolute;inset:0;z-index:0;pointer-events:none}.danger-glass-barriers i{position:absolute;width:14%;height:30%;border:1px solid rgba(155,207,218,.24);background:linear-gradient(120deg,rgba(163,213,222,.12),transparent 33%,rgba(202,165,93,.05));box-shadow:inset 0 0 1.3rem rgba(111,197,218,.08)}.danger-glass-barriers i:nth-child(1){left:8%;top:37%;transform:skewY(-4deg)}.danger-glass-barriers i:nth-child(2){right:10%;top:38%;transform:skewY(4deg)}.danger-glass-barriers i:nth-child(3){left:29%;top:55%;width:11%;height:22%}.danger-glass-barriers i:nth-child(4){right:28%;top:55%;width:11%;height:22%}.danger-chain-traces i{position:absolute;width:1px;height:31%;background:repeating-linear-gradient(to bottom,rgba(74,68,56,.1) 0 5px,rgba(191,162,94,.62) 5px 8px,rgba(18,18,16,.92) 8px 12px);opacity:.66;transform-origin:top}.danger-chain-traces i:nth-child(1){left:20%;top:0;transform:rotate(14deg)}.danger-chain-traces i:nth-child(2){right:19%;top:0;transform:rotate(-12deg)}.danger-chain-traces i:nth-child(3){left:52%;top:8%;height:20%;opacity:.42}.danger-evidence i{position:absolute;opacity:.65}.danger-evidence i:nth-child(1){left:15%;bottom:27%;width:4rem;height:1rem;border-top:2px solid rgba(135,74,50,.65);transform:rotate(-12deg);box-shadow:0 -.22rem 0 rgba(135,74,50,.45),0 -.44rem 0 rgba(135,74,50,.32)}.danger-evidence i:nth-child(2){right:16%;bottom:30%;width:4rem;height:2rem;border:1px solid rgba(150,189,199,.34);border-radius:50% 30% 50% 24%;transform:rotate(21deg)}.danger-evidence i:nth-child(3){right:30%;top:44%;width:.4rem;height:.4rem;border-radius:50%;background:#b34e38;box-shadow:0 0 .9rem rgba(217,86,56,.65)}.danger-evidence i:nth-child(4){left:31%;top:46%;width:1.6rem;height:.7rem;border-top:1px solid rgba(203,195,172,.58);transform:rotate(8deg)}.danger-fog i{position:absolute;width:27vw;height:8vw;border-radius:50%;background:radial-gradient(ellipse,rgba(201,213,208,.15),transparent 67%);filter:blur(9px);animation:danger-fog-drift 13s ease-in-out infinite alternate}.danger-fog i:nth-child(1){left:-5%;bottom:10%}.danger-fog i:nth-child(2){right:2%;bottom:18%;animation-delay:-6s}.danger-fog i:nth-child(3){left:37%;bottom:3%;animation-delay:-3s}
+.danger-hall-heading{position:absolute;z-index:3;top:3rem;right:4.4%;max-width:17rem;padding:.65rem .78rem .68rem 1.7rem;border:1px solid rgba(201,169,106,.48);border-inline-start:3px solid #c9a96a;background:linear-gradient(100deg,rgba(4,7,9,.82),rgba(76,46,25,.2));box-shadow:inset 0 0 0 1px rgba(238,208,142,.06),0 .45rem 1rem rgba(0,0,0,.26);text-align:right}.danger-hall-heading::before{content:"✦";position:absolute;left:.48rem;top:.55rem;display:grid;place-items:center;width:.75rem;height:.75rem;border:1px solid #c9a96a;border-radius:50%;color:#d8b76e;font:.45rem/1 Cormorant Garamond,serif;box-shadow:inset 0 0 0 .13rem rgba(201,169,106,.12)}.danger-hall-heading span{color:#c9a96a;font:700 .52rem/1 Manrope,"Noto Sans Arabic",sans-serif;letter-spacing:.14em}.danger-hall-heading h2{margin:.42rem 0 .28rem;color:#f0d99d;font:700 clamp(1.8rem,3.5vw,3.6rem)/.95 "Noto Naskh Arabic",serif;text-shadow:0 .14rem .65rem #040506}.danger-hall-heading p{margin:0;color:rgba(232,221,187,.78);font:500 .58rem/1.5 "Noto Sans Arabic",sans-serif}
+.danger-zone{position:absolute;z-index:3;width:1.65rem;height:1.65rem;padding:0;border:0;background:transparent;color:#f0dfab;cursor:pointer}.danger-zone i{position:absolute;inset:50% auto auto 50%;width:.42rem;height:.42rem;transform:translate(-50%,-50%);border:1px solid #d1af68;border-radius:50%;background:rgba(191,85,57,.11);box-shadow:0 0 .7rem rgba(208,158,84,.62)}.danger-zone b,.danger-zone span,.danger-zone em{position:absolute;left:1rem;width:9.8rem;opacity:0;transform:translateY(.2rem);pointer-events:none;transition:opacity .2s ease,transform .2s ease;text-align:start}.danger-zone b{top:-.3rem;color:#f0d99d;font:700 .5rem/1.15 Manrope,"Noto Sans Arabic",sans-serif;letter-spacing:.06em}.danger-zone span{top:.47rem;color:rgba(238,229,201,.75);font:500 .4rem/1.35 "Noto Sans Arabic",sans-serif}.danger-zone em{top:1.22rem;color:#d1af68;font:700 .35rem/1 Manrope,"Noto Sans Arabic",sans-serif;font-style:normal;letter-spacing:.1em}.danger-zone:hover i,.danger-zone:focus-visible i,.danger-zone.is-active i{width:.58rem;height:.58rem;box-shadow:0 0 1.2rem rgba(238,185,91,.95)}.danger-zone:hover b,.danger-zone:hover span,.danger-zone:hover em,.danger-zone:focus-visible b,.danger-zone:focus-visible span,.danger-zone:focus-visible em,.danger-zone.is-active b,.danger-zone.is-active span,.danger-zone.is-active em{opacity:1;transform:translateY(0)}.danger-zone-manticore b,.danger-zone-manticore span,.danger-zone-manticore em,.danger-zone-basilisk b,.danger-zone-basilisk span,.danger-zone-basilisk em{left:auto;right:1rem;text-align:right}.danger-zone-dragon{left:16%;top:43%}.danger-zone-acromantula{left:33%;top:63%}.danger-zone-manticore{right:17%;top:47%}.danger-zone-basilisk{right:30%;top:65%}.danger-current-notice{position:absolute;left:50%;bottom:10%;z-index:3;min-height:1rem;max-width:54%;transform:translateX(-50%);color:rgba(244,230,188,.9);font:600 .5rem/1.4 "Noto Sans Arabic",sans-serif;text-align:center;text-shadow:0 .12rem .5rem #020304;pointer-events:none}.danger-map-link,.danger-memory-link,.danger-return{position:absolute;right:1.25rem;z-index:4;border:1px solid rgba(201,169,106,.55);background:rgba(5,9,11,.76);padding:.52rem .65rem;color:#ecd9a3;font:700 .46rem/1 Manrope,"Noto Sans Arabic",sans-serif;letter-spacing:.05em}.danger-map-link{bottom:4.55rem}.danger-memory-link{bottom:2.95rem}.danger-return{bottom:1.25rem}.danger-map-link:hover,.danger-memory-link:hover,.danger-return:hover{border-color:#f1d996;color:#fff}
+@keyframes danger-scene-in{from{opacity:0;transform:scale(1.018)}to{opacity:1;transform:scale(1)}}@keyframes danger-passage-forward{from{transform:scale(1)}to{transform:scale(1.15)}}@keyframes danger-ring-turn{to{transform:rotate(347deg)}}@keyframes danger-ward-breathe{50%{opacity:.55;box-shadow:0 0 1.9rem rgba(164,214,226,.3)}}@keyframes danger-fog-drift{to{transform:translateX(2rem) translateY(-.65rem) scale(1.08)}}
+@media(max-width:860px){.mobile-wide-frame .atlas-hero{background-image:url("/images/entrance-hall-mobile-four-wing-doors-danger.png") !important}.danger-entrance{left:56%;top:40%;width:23%;height:35%;z-index:2}.danger-entrance>span{top:18%;font-size:.3rem}.danger-entrance>i{top:47%;transform:translateX(-50%) scale(.76)}.atlas-root.danger-opening .danger-transition-scene,.atlas-root.danger-corridor .danger-transition-scene,.atlas-root.danger-returning .danger-transition-scene,.atlas-root.danger-wing .danger-wing-location{height:100svh;min-height:100svh}.danger-hall-scene{background-image:url("/images/danger-wing-containment-observatory-portrait.png");background-position:center}.danger-hall-heading{right:.8rem;top:1.3rem;max-width:10.5rem;padding:.45rem .52rem .48rem 1.38rem}.danger-hall-heading::before{left:.4rem;top:.45rem;transform:scale(.8)}.danger-hall-heading h2{font-size:1.28rem}.danger-hall-heading p{display:none}.danger-containment-machine{top:23%;width:11rem;transform:translate(-50%,-50%) scale(.75)}.danger-protection-platform{bottom:15%;width:11rem;transform:translateX(-50%) scale(.8)}.danger-fog i{width:55vw;height:16vw}.danger-zone{width:1.9rem;height:1.9rem}.danger-zone b{font-size:.42rem;width:7rem}.danger-zone span{font-size:.32rem;width:7rem}.danger-zone em{font-size:.3rem}.danger-zone-dragon{left:10%;top:42%}.danger-zone-acromantula{left:25%;top:62%}.danger-zone-manticore{right:9%;top:48%}.danger-zone-basilisk{right:23%;top:66%}.danger-current-notice{bottom:13%;max-width:62%;font-size:.4rem}.danger-map-link,.danger-memory-link,.danger-return{right:.85rem;font-size:.42rem}.danger-map-link{bottom:4.5rem}.danger-memory-link{bottom:2.9rem}.danger-return{bottom:1rem}.danger-transition-image{background-position:center}}
+@media(prefers-reduced-motion:reduce){.danger-transition-image,.danger-containment-machine i,.danger-protection-platform i,.danger-fog i{animation:none}}
+
+/* Institutional museum pass: every first-view control is mounted brass or smoked glass, and controlled edge light keeps the architectural materials legible. */
+.atlas-hero{filter:brightness(1.02) contrast(1.06) saturate(.92)!important}.atlas-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 26%,rgba(245,220,157,.09) 41%,transparent 55%),radial-gradient(ellipse at 63% 67%,rgba(187,222,225,.07),transparent 24%);mix-blend-mode:screen;pointer-events:none}.atlas-wash{background:radial-gradient(ellipse at 48% 59%,rgba(234,202,130,.1),transparent 33%),linear-gradient(90deg,rgba(2,7,11,.44),transparent 43%,rgba(3,7,10,.27)),linear-gradient(0deg,rgba(2,5,8,.5),transparent 46%,rgba(224,191,118,.055))!important}
+.atlas-brand{position:relative;padding-inline-start:.28rem}.atlas-brand::after{content:"✦";position:absolute;inset:auto auto -.22rem .8rem;color:#c9a96a;font:.42rem/1 Cormorant Garamond,serif;letter-spacing:.2em;opacity:.78}.atlas-brand .atlas-symbol{position:relative;border-color:#e2c37d!important;box-shadow:inset 0 0 0 .13rem rgba(201,169,106,.18),0 0 1.2rem rgba(201,169,106,.18)!important}.atlas-brand .atlas-symbol::after{content:"";position:absolute;inset:.17rem;border:1px solid rgba(234,207,139,.5);border-radius:50%;pointer-events:none}.atlas-brand strong,.atlas-intro .section-label{font-family:"Noto Naskh Arabic",serif!important;letter-spacing:.03em}
+.atlas-nav>button,.atlas-tool-cluster>button,.language-switch,.enter-button,.path-rail button,.booth-callout button{border-radius:0!important;border-color:rgba(218,185,114,.74)!important;background:linear-gradient(105deg,rgba(4,10,14,.93),rgba(110,76,26,.46) 52%,rgba(14,20,21,.88))!important;box-shadow:inset 0 1px 0 rgba(255,236,176,.16),inset 0 0 0 1px rgba(241,213,145,.08),0 .3rem .72rem rgba(0,0,0,.34)!important}.atlas-nav>button,.atlas-tool-cluster>button,.enter-button,.booth-callout button{position:relative}.atlas-nav>button::after,.atlas-tool-cluster>button::after,.enter-button::after,.booth-callout button::after{content:"";position:absolute;inset:.18rem;border-top:1px solid rgba(246,219,151,.42);border-bottom:1px solid rgba(32,20,8,.6);pointer-events:none}.atlas-nav>button:hover,.atlas-tool-cluster>button:hover,.enter-button:hover,.booth-callout button:hover{border-color:#f3d992!important;color:#fff1c8!important;background:linear-gradient(105deg,rgba(9,16,19,.95),rgba(145,96,31,.58),rgba(18,23,22,.92))!important}.enter-button{padding-inline:1.05rem!important;letter-spacing:.06em}.enter-button span{display:inline-grid;place-items:center;width:1rem;height:1rem;margin-inline-end:.36rem;border:1px solid #d4b36c;border-radius:50%;color:#e3c27e;box-shadow:inset 0 0 0 .14rem rgba(201,169,106,.13)}
+.path-rail{border-inline-start:1px solid rgba(201,169,106,.42);background:linear-gradient(90deg,rgba(5,10,13,.55),transparent)!important;box-shadow:inset 0 0 1.2rem rgba(201,169,106,.05)}.path-rail>span{color:#d7b970!important;font-family:"Noto Naskh Arabic",serif!important}.path-rail button{padding:.27rem .34rem!important;border-top:1px solid rgba(214,177,100,.3)!important;background:linear-gradient(90deg,rgba(6,12,15,.72),transparent)!important}.path-rail button b{display:inline-grid;place-items:center;width:.78rem;height:.78rem;border:1px solid rgba(211,177,100,.6);border-radius:50%;margin-inline-end:.28rem;color:#e5c983!important;font:.36rem/1 Cormorant Garamond,serif!important}.path-rail button.active{border-color:#ebd28b!important;background:linear-gradient(90deg,rgba(83,59,22,.56),transparent)!important}
+.booth-callout{background:linear-gradient(108deg,rgba(5,12,16,.94),rgba(104,67,21,.42),rgba(8,14,16,.9))!important;border-color:rgba(214,177,100,.72)!important;box-shadow:inset 0 0 0 1px rgba(248,224,161,.09),0 .55rem 1.15rem rgba(0,0,0,.32)!important}.booth-callout h2{font-family:"Noto Naskh Arabic",serif!important;color:#f1d99c!important}.atlas-intro{border-inline-start:2px solid rgba(218,181,103,.72);padding-inline-start:1rem!important;background:linear-gradient(90deg,rgba(4,9,12,.3),transparent 88%)}.atlas-intro::before{content:"✦  MUSEUM ACCESSION  ·  01";display:block;margin-bottom:.38rem;color:#c9a96a;font:700 .38rem/1 Manrope,"Noto Sans Arabic",sans-serif;letter-spacing:.14em}.atlas-intro h1{color:#f2dfae!important;text-shadow:0 .18rem .8rem #020406,0 0 1.2rem rgba(232,196,117,.12)}
+@media(max-width:860px){.atlas-intro::before{font-size:.28rem;letter-spacing:.08em}.atlas-brand::after{display:none}.atlas-nav>button::after,.atlas-tool-cluster>button::after{inset:.12rem}.path-rail button b{width:.64rem;height:.64rem;font-size:.3rem}}
+
+/* Corrected dangerous roster: Chimaera takes the smoke chamber; Dementor takes the cold ward passage. */
+.danger-zone-manticore b,.danger-zone-manticore span,.danger-zone-manticore em,.danger-zone-dementor b,.danger-zone-dementor span,.danger-zone-dementor em{left:auto;right:1rem;text-align:right}.danger-zone-chimaera{left:33%;top:63%}.danger-zone-dementor{right:30%;top:65%}.danger-active-chimaera .danger-evidence i:nth-child(3){background:#ce7a46;box-shadow:0 0 1.3rem rgba(230,115,69,.82)}.danger-active-dementor .danger-fog i{background:radial-gradient(ellipse,rgba(174,203,215,.28),transparent 68%);filter:blur(12px)}
+@media(max-width:860px){.danger-zone-chimaera{left:25%;top:62%}.danger-zone-dementor{right:23%;top:66%}}
+
+/* Containment-depth pass: a tiered wizarding observatory with layered arches, guarded bridges and habitats held behind glass. */
+.danger-transition-scene .danger-corridor-architecture{position:absolute;inset:6% 12% 13%;z-index:0;perspective:70rem;pointer-events:none;opacity:.7}.danger-corridor-architecture i{position:absolute;left:50%;top:48%;width:clamp(13rem,45vw,40rem);height:clamp(16rem,63vh,44rem);transform:translate(-50%,-50%);border:1px solid rgba(207,173,105,.22);border-bottom:0;border-radius:48% 48% 0 0/42% 42% 0 0;box-shadow:inset 0 0 2.6rem rgba(8,12,15,.76),0 0 1.6rem rgba(153,188,201,.06)}.danger-corridor-architecture i:nth-child(2){width:72%;height:76%;transform:translate(-50%,-50%) translateZ(-4rem);border-color:rgba(151,192,206,.18)}.danger-corridor-architecture i:nth-child(3){width:49%;height:55%;transform:translate(-50%,-50%) translateZ(-8rem);border-color:rgba(207,173,105,.3)}.danger-corridor-architecture i:nth-child(4){width:29%;height:35%;transform:translate(-50%,-50%) translateZ(-12rem);border-color:rgba(162,204,215,.3);box-shadow:0 0 2rem rgba(171,204,216,.11),inset 0 0 2.8rem rgba(1,4,6,.82)}.danger-corridor-architecture b{position:absolute;left:50%;bottom:8%;width:76%;height:15%;transform:translateX(-50%) perspective(35rem) rotateX(62deg);border:1px solid rgba(201,165,95,.26);background:repeating-linear-gradient(90deg,rgba(162,132,82,.14) 0 1px,transparent 1px 2.5rem),linear-gradient(180deg,rgba(135,168,177,.08),rgba(3,6,8,.56));box-shadow:0 0 1.5rem rgba(140,185,198,.08)}.danger-transition-scene p{z-index:1}
+
+.danger-depth-architecture,.danger-balconies,.danger-underlevel,.danger-ward-lattice,.danger-creature-traces{position:absolute;inset:0;pointer-events:none}.danger-depth-architecture{z-index:0;inset:7% 7% 13%;perspective:80rem;opacity:.76}.danger-depth-architecture i{position:absolute;left:50%;top:51%;width:clamp(16rem,57vw,49rem);height:clamp(15rem,65vh,42rem);transform:translate(-50%,-50%) rotateX(-2deg);border:1px solid rgba(189,158,96,.21);border-bottom:0;border-radius:49% 49% 0 0/43% 43% 0 0;background:radial-gradient(ellipse at 50% 42%,rgba(102,132,139,.05),transparent 49%);box-shadow:inset 0 0 4rem rgba(2,5,7,.42)}.danger-depth-architecture i:nth-child(2){width:77%;height:79%;transform:translate(-50%,-50%) translateZ(-3.6rem);border-color:rgba(151,189,199,.2)}.danger-depth-architecture i:nth-child(3){width:57%;height:60%;transform:translate(-50%,-50%) translateZ(-7rem);border-color:rgba(208,171,101,.3)}.danger-depth-architecture i:nth-child(4){width:37%;height:40%;transform:translate(-50%,-50%) translateZ(-10rem);border-color:rgba(162,205,216,.28);box-shadow:0 0 2.2rem rgba(162,207,219,.08),inset 0 0 4rem rgba(2,5,7,.56)}.danger-depth-architecture i:nth-child(5){width:18%;height:21%;transform:translate(-50%,-50%) translateZ(-13rem);border-color:rgba(231,193,113,.35);background:radial-gradient(ellipse,rgba(198,141,65,.14),transparent 67%)}
+.danger-balconies{z-index:1;opacity:.72}.danger-balconies i{position:absolute;top:27%;width:31%;height:8%;border-top:1px solid rgba(188,162,105,.46);border-bottom:1px solid rgba(104,124,124,.26);background:repeating-linear-gradient(90deg,rgba(209,177,104,.42) 0 1px,transparent 1px .85rem),linear-gradient(180deg,rgba(5,8,10,.13),rgba(2,4,5,.3));box-shadow:0 .4rem 1.2rem rgba(0,0,0,.28)}.danger-balconies i:nth-child(1){left:4%;transform:perspective(28rem) rotateY(24deg) skewY(3deg)}.danger-balconies i:nth-child(2){right:4%;transform:perspective(28rem) rotateY(-24deg) skewY(-3deg)}.danger-balconies i:nth-child(3){left:50%;top:35%;width:25%;height:5%;transform:translateX(-50%) perspective(35rem) rotateX(56deg);opacity:.5}
+.danger-underlevel{z-index:1;left:25%;right:25%;top:auto;bottom:-1.5rem;height:23%;overflow:hidden;transform:perspective(35rem) rotateX(60deg);transform-origin:bottom;opacity:.8}.danger-underlevel::before{content:"";position:absolute;inset:15% 7% 0;border:1px solid rgba(138,192,204,.27);background:linear-gradient(180deg,rgba(99,135,144,.09),rgba(3,7,9,.84)),repeating-linear-gradient(90deg,transparent 0 2rem,rgba(196,160,91,.18) 2rem 2.08rem);box-shadow:inset 0 1rem 2.5rem rgba(109,170,185,.07)}.danger-underlevel i{position:absolute;top:12%;width:1px;height:79%;background:linear-gradient(180deg,transparent,rgba(196,165,102,.58),transparent)}.danger-underlevel i:nth-child(1){left:23%}.danger-underlevel i:nth-child(2){left:50%}.danger-underlevel i:nth-child(3){left:77%}.danger-underlevel b{position:absolute;left:50%;top:16%;width:18%;height:36%;transform:translateX(-50%);border:1px solid rgba(207,162,83,.46);border-radius:50%;box-shadow:0 0 1.4rem rgba(191,144,63,.28),inset 0 0 1rem rgba(93,166,181,.12)}
+.danger-ward-lattice{z-index:2;opacity:.38;mix-blend-mode:screen}.danger-ward-lattice i{position:absolute;width:1px;height:clamp(12rem,32vh,22rem);top:31%;background:linear-gradient(180deg,transparent,rgba(158,216,226,.82) 45%,rgba(218,180,97,.7) 55%,transparent);filter:drop-shadow(0 0 .35rem rgba(141,205,220,.8));transform-origin:center}.danger-ward-lattice i:nth-child(1){left:11%;transform:rotate(16deg)}.danger-ward-lattice i:nth-child(2){left:26%;transform:rotate(9deg)}.danger-ward-lattice i:nth-child(3){right:26%;transform:rotate(-9deg)}.danger-ward-lattice i:nth-child(4){right:11%;transform:rotate(-16deg)}.danger-ward-lattice i:nth-child(5){left:50%;top:20%;height:18%;transform:rotate(90deg);opacity:.52}
+.danger-glass-barriers{z-index:2}.danger-glass-barriers i{backdrop-filter:blur(.7px);border-color:rgba(151,208,218,.34);box-shadow:inset 0 0 1.8rem rgba(104,185,204,.11),0 0 1rem rgba(120,173,188,.05)}.danger-glass-barriers i::after{content:"";position:absolute;inset:.35rem;border-top:1px solid rgba(227,235,223,.26);border-left:1px solid rgba(227,235,223,.14);opacity:.5}.danger-glass-barriers i:nth-child(1){left:5%;top:38%;width:18%;height:35%;transform:perspective(33rem) rotateY(19deg) skewY(-3deg)}.danger-glass-barriers i:nth-child(2){right:5%;top:38%;width:18%;height:35%;transform:perspective(33rem) rotateY(-19deg) skewY(3deg)}.danger-glass-barriers i:nth-child(3){left:27%;top:58%;width:13%;height:18%;transform:perspective(28rem) rotateY(10deg)}.danger-glass-barriers i:nth-child(4){right:26%;top:58%;width:13%;height:18%;transform:perspective(28rem) rotateY(-10deg)}
+.danger-creature-traces{z-index:1;opacity:.62}.danger-creature-traces i{position:absolute;opacity:.46;transition:opacity .3s ease,filter .3s ease,transform .4s cubic-bezier(.23,1,.32,1)}.danger-creature-traces i:nth-child(1){left:10%;top:47%;width:13%;height:11%;border-radius:55% 45% 24% 68%;background:radial-gradient(ellipse at 32% 52%,rgba(221,101,55,.36),transparent 12%),linear-gradient(142deg,transparent 37%,rgba(187,73,42,.24) 39% 41%,transparent 43%),linear-gradient(36deg,transparent 45%,rgba(231,148,68,.18) 47% 49%,transparent 51%);filter:blur(1.8px)}.danger-creature-traces i:nth-child(2){left:31%;top:59%;width:5%;height:2%;border-radius:50%;background:#e6a55e;box-shadow:1.1rem .05rem 0 #d88847,2.15rem -.06rem 0 #efc777,0 0 .8rem rgba(230,142,75,.72)}.danger-creature-traces i:nth-child(3){right:12%;top:50%;width:11%;height:14%;border-right:2px solid rgba(183,119,72,.47);border-top:1px solid rgba(183,119,72,.32);border-radius:20% 70% 40% 10%;transform:rotate(-18deg);filter:blur(.7px)}.danger-creature-traces i:nth-child(4){right:30%;top:52%;width:4%;height:17%;border-radius:49% 51% 38% 62%;background:radial-gradient(ellipse at 50% 20%,rgba(194,226,235,.42),transparent 18%),linear-gradient(90deg,transparent,rgba(142,185,198,.23),transparent);filter:blur(4px)}.danger-active-dragon .danger-creature-traces i:nth-child(1),.danger-active-chimaera .danger-creature-traces i:nth-child(2),.danger-active-manticore .danger-creature-traces i:nth-child(3),.danger-active-dementor .danger-creature-traces i:nth-child(4){opacity:1;filter:brightness(1.45) drop-shadow(0 0 .7rem rgba(228,159,79,.58));animation:danger-trace-stir 2.8s ease-in-out infinite alternate}.danger-active-dragon .danger-glass-barriers i:nth-child(1),.danger-active-manticore .danger-glass-barriers i:nth-child(2),.danger-active-chimaera .danger-glass-barriers i:nth-child(3),.danger-active-dementor .danger-glass-barriers i:nth-child(4){border-color:rgba(231,199,121,.66);box-shadow:inset 0 0 2.5rem rgba(150,205,215,.2),0 0 1.3rem rgba(224,182,99,.18)}
+@keyframes danger-trace-stir{to{transform:translateY(-.55rem) scale(1.08);opacity:.72}}
+@media(max-width:860px){.danger-transition-scene .danger-corridor-architecture{inset:11% 5% 20%;opacity:.5}.danger-corridor-architecture i{height:58vh}.danger-depth-architecture{inset:13% 3% 18%;opacity:.55}.danger-depth-architecture i:nth-child(1){width:92%;height:63%}.danger-depth-architecture i:nth-child(2){width:71%;height:51%}.danger-depth-architecture i:nth-child(3){width:49%;height:38%}.danger-depth-architecture i:nth-child(4){width:27%;height:25%}.danger-balconies i{top:31%;width:34%;opacity:.52}.danger-balconies i:nth-child(3){display:none}.danger-underlevel{left:12%;right:12%;height:18%;bottom:4%}.danger-ward-lattice i{top:42%;height:22vh}.danger-ward-lattice i:nth-child(2),.danger-ward-lattice i:nth-child(3){display:none}.danger-glass-barriers i:nth-child(1),.danger-glass-barriers i:nth-child(2){top:41%;width:20%;height:28%}.danger-glass-barriers i:nth-child(3),.danger-glass-barriers i:nth-child(4){top:59%;width:13%;height:16%}.danger-creature-traces i:nth-child(1){left:8%;top:49%;width:16%}.danger-creature-traces i:nth-child(2){left:24%;top:61%}.danger-creature-traces i:nth-child(3){right:8%;top:52%;width:13%}.danger-creature-traces i:nth-child(4){right:23%;top:57%;height:12%}}
+@media(prefers-reduced-motion:reduce){.danger-active-dragon .danger-creature-traces i:nth-child(1),.danger-active-chimaera .danger-creature-traces i:nth-child(2),.danger-active-manticore .danger-creature-traces i:nth-child(3),.danger-active-dementor .danger-creature-traces i:nth-child(4){animation:none}}
+
+/* Installed artifact pass: contextual controls are engraved exhibits, with the eye-in-arch seal governing every containment action. */
+.danger-wing-location::after{content:"";position:absolute;inset:1.25rem;z-index:2;border-top:1px solid rgba(225,193,122,.25);border-bottom:1px solid rgba(110,171,185,.12);box-shadow:inset 0 0 5rem rgba(201,169,106,.025);pointer-events:none}.danger-hall-heading{border-color:rgba(219,188,119,.68);background:linear-gradient(106deg,rgba(3,7,10,.9),rgba(102,66,27,.42) 55%,rgba(4,8,10,.8));box-shadow:inset 0 0 0 1px rgba(250,227,168,.1),inset 0 -.55rem 1.25rem rgba(0,0,0,.22),0 .6rem 1.4rem rgba(0,0,0,.38)}.danger-hall-heading::after{content:"";position:absolute;inset:.24rem;border:1px solid rgba(231,200,128,.19);pointer-events:none}.danger-hall-heading h2{position:relative;z-index:1}.danger-hall-heading small{position:relative;z-index:1;display:block;margin-top:.45rem;padding-top:.36rem;border-top:1px solid rgba(210,179,108,.26);color:rgba(235,218,172,.76);font:600 .43rem/1.45 "Noto Sans Arabic",sans-serif;letter-spacing:.015em}.danger-zone b{box-sizing:border-box;padding:.28rem .45rem .24rem 1.35rem;border:1px solid rgba(207,174,105,.5);border-inline-start:3px solid #c9a96a;background:linear-gradient(108deg,rgba(4,9,11,.86),rgba(98,66,28,.42));box-shadow:inset 0 0 0 1px rgba(234,205,141,.05),0 .25rem .7rem rgba(0,0,0,.25)}.danger-zone b::before{content:"◉";position:absolute;left:.44rem;top:50%;transform:translateY(-50%);width:.52rem;height:.52rem;display:grid;place-items:center;border:1px solid rgba(226,190,109,.68);border-radius:50%;color:#e2bf74;font:400 .29rem/1 Cormorant Garamond,serif;box-shadow:inset 0 0 0 .1rem rgba(201,169,106,.14)}.danger-zone-manticore b,.danger-zone-dementor b{padding:.28rem 1.35rem .24rem .45rem;border-inline-start:1px solid rgba(207,174,105,.5);border-inline-end:3px solid #c9a96a}.danger-zone-manticore b::before,.danger-zone-dementor b::before{left:auto;right:.44rem}.danger-zone span{padding:.1rem .38rem;background:linear-gradient(90deg,rgba(4,8,10,.7),transparent)}.danger-zone em{padding:.22rem .38rem;border-inline-start:1px solid rgba(201,169,106,.52);background:rgba(3,7,9,.62)}.danger-map-link,.danger-memory-link,.danger-return{min-width:7.6rem;text-align:start;border-color:rgba(218,184,111,.72);background:linear-gradient(106deg,rgba(4,9,11,.92),rgba(105,70,28,.5) 56%,rgba(5,9,10,.86));box-shadow:inset 0 0 0 1px rgba(242,214,150,.08),inset 0 1px 0 rgba(255,235,182,.14),0 .4rem .85rem rgba(0,0,0,.36);padding:.62rem .72rem .62rem 1.9rem}.danger-map-link::before,.danger-memory-link::before,.danger-return::before{content:"◉";position:absolute;left:.54rem;top:50%;transform:translateY(-50%);width:.74rem;height:.74rem;display:grid;place-items:center;border:1px solid rgba(223,190,111,.74);border-radius:50%;color:#e2bd70;font:400 .37rem/1 Cormorant Garamond,serif;box-shadow:inset 0 0 0 .14rem rgba(201,169,106,.16),0 0 .55rem rgba(201,169,106,.15)}.danger-map-link::after,.danger-memory-link::after,.danger-return::after{content:"";position:absolute;inset:.18rem;border-top:1px solid rgba(248,225,166,.3);border-bottom:1px solid rgba(35,24,9,.68);pointer-events:none}.danger-map-link:hover,.danger-memory-link:hover,.danger-return:hover{box-shadow:inset 0 0 0 1px rgba(245,216,151,.18),inset 0 0 1rem rgba(201,169,106,.12),0 0 1.15rem rgba(201,169,106,.16)}.danger-containment-machine b{box-shadow:0 0 1.35rem rgba(232,195,107,.78),inset 0 0 0 .14rem rgba(227,194,123,.22)}.danger-glass-barriers i{background:linear-gradient(120deg,rgba(185,225,231,.17),transparent 30%,rgba(202,165,93,.1) 71%,rgba(130,189,202,.08));border-color:rgba(170,220,226,.38)}.danger-chain-traces i{filter:drop-shadow(0 .2rem .15rem rgba(0,0,0,.65))}.danger-wing-location .danger-map-link,.danger-wing-location .danger-memory-link,.danger-wing-location .danger-return{z-index:5}
+@media(max-width:860px){.danger-hall-heading small{display:none}.danger-zone b{padding:.24rem .3rem .22rem 1.08rem}.danger-zone b::before{left:.32rem;transform:translateY(-50%) scale(.78)}.danger-zone-manticore b,.danger-zone-dementor b{padding:.24rem 1.08rem .22rem .3rem}.danger-zone-manticore b::before,.danger-zone-dementor b::before{left:auto;right:.32rem}.danger-map-link,.danger-memory-link,.danger-return{min-width:6.4rem;padding:.52rem .45rem .52rem 1.55rem}.danger-map-link::before,.danger-memory-link::before,.danger-return::before{left:.42rem;transform:translateY(-50%) scale(.82)}}
+
+/* ─────────────────────────────────────────────────────────────
+   DANGER SPATIAL WAYPOINTS
+   ───────────────────────────────────────────────────────────── */
+.danger-waypoints-container {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.danger-spatial-waypoint {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+/* Strategic coordinates */
+.danger-point-dragon {
+  top: 22%;
+  left: 8%;
+}
+
+.danger-point-chimaera {
+  top: 24%;
+  right: 8%;
+}
+
+.danger-point-manticore {
+  top: 58%;
+  right: 8%;
+}
+
+.danger-point-dementor {
+  top: 60%;
+  left: 8%;
+}
+
+/* Beacon Orb */
+.danger-beacon-orb {
+  position: relative;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.danger-beacon-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 100, 60, 0.45) 0%, rgba(130, 40, 20, 0.15) 60%, transparent 80%);
+  border: 1px solid rgba(240, 130, 90, 0.6);
+  box-shadow: 0 0 15px rgba(230, 100, 60, 0.35);
+  transition: all 0.25s ease;
+  animation: danger-beacon-pulse 3s infinite ease-in-out;
+}
+
+@keyframes danger-beacon-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 25px rgba(230, 100, 60, 0.6); }
+}
+
+.danger-beacon-glyph {
+  position: relative;
+  z-index: 2;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* Plaque Card */
+.danger-plaque-card {
+  width: min(18rem, 28vw);
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(20, 8, 8, 0.94) 0%, rgba(35, 14, 14, 0.88) 100%);
+  border: 1px solid rgba(230, 110, 75, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), inset 0 0 15px rgba(230, 100, 60, 0.05);
+  backdrop-filter: blur(16px);
+  text-align: start;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.danger-plaque-tag {
+  color: #f79974;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.danger-plaque-title {
+  color: #fdede6;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.danger-plaque-detail {
+  color: #dcb3a4;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 0.15rem 0 0.3rem 0;
+}
+
+.danger-plaque-prompt {
+  color: #f79974;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Hover & Focus */
+.danger-spatial-waypoint:hover,
+.danger-spatial-waypoint:focus-visible,
+.danger-spatial-waypoint.is-hovered {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.danger-spatial-waypoint:hover .danger-plaque-card,
+.danger-spatial-waypoint:focus-visible .danger-plaque-card,
+.danger-spatial-waypoint.is-hovered .danger-plaque-card {
+  border-color: #ffb899;
+  background: linear-gradient(135deg, rgba(30, 10, 10, 0.96) 0%, rgba(48, 18, 18, 0.94) 100%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(230, 100, 60, 0.4);
+}
+
+.danger-spatial-waypoint:hover .danger-plaque-prompt,
+.danger-spatial-waypoint.is-hovered .danger-plaque-prompt {
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.danger-spatial-waypoint:hover .danger-beacon-glow,
+.danger-spatial-waypoint.is-hovered .danger-beacon-glow {
+  transform: scale(1.25);
+  box-shadow: 0 0 30px rgba(240, 130, 90, 0.85);
+  border-color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .danger-plaque-card { width: min(16rem, 42vw); padding: 0.6rem 0.8rem; }
+  .danger-plaque-title { font-size: 1rem; }
+  .danger-plaque-detail { font-size: 0.72rem; }
+}
+
+@media (max-width: 768px) {
+  .danger-waypoints-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 5rem 1rem 4rem 1rem;
+    overflow-y: auto;
+    position: relative;
+    height: 100vh;
+  }
+  .danger-spatial-waypoint {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100%;
+  }
+  .danger-plaque-card {
+    width: 100%;
+  }
+}

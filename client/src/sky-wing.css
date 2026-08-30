@@ -1,0 +1,492 @@
+/* Sky Wing Stylesheet - Clean Celestial Waypoints & Luxury Archival Design */
+
+html.museum-sky-active,
+body.museum-sky-active {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+.sky-entrance {
+  position: absolute;
+  z-index: 1;
+  left: 1.8%;
+  top: 2%;
+  width: 20%;
+  height: 82%;
+  border: 0;
+  background: transparent;
+  color: #c9a96a;
+  cursor: pointer;
+}
+
+.sky-entrance > span {
+  position: absolute;
+  left: 60%;
+  top: 35%;
+  width: max-content;
+  transform: translateX(-50%);
+  color: #c9a96a;
+  font: 700 clamp(0.35rem, 0.48vw, 0.52rem)/1 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0.12rem 0.45rem #05080c;
+}
+
+.sky-entrance > i {
+  position: absolute;
+  left: 60%;
+  top: 42%;
+  width: 0.28rem;
+  height: 0.28rem;
+  transform: translateX(-50%);
+  border: 1px solid #c9a96a;
+  border-radius: 50%;
+  box-shadow: 0 0 0.65rem rgba(201, 169, 106, 0.6);
+}
+
+.sky-entrance:hover > span,
+.sky-entrance:focus-visible > span {
+  color: #f2dd9d;
+  text-shadow: 0 0 0.8rem rgba(244, 213, 137, 0.7);
+}
+
+.sky-entrance:hover > i,
+.sky-entrance:focus-visible > i {
+  box-shadow: 0 0 1rem rgba(247, 218, 150, 0.95);
+}
+
+.sky-entrance:focus-visible {
+  outline: 1px solid rgba(242, 221, 157, 0.7);
+  outline-offset: 0.3rem;
+}
+
+/* Wing container & transition */
+.atlas-root.sky-opening .sky-transition-scene,
+.atlas-root.sky-corridor .sky-transition-scene,
+.atlas-root.sky-returning .sky-transition-scene,
+.atlas-root.sky-wing .sky-hall-location {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.atlas-root.sky-wing .sky-hall-location button {
+  touch-action: manipulation;
+}
+
+.sky-transition-scene {
+  background: #d9e8e5;
+  color: #f9efcf;
+  animation: sky-scene-in 0.65s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.sky-transition-image {
+  position: absolute;
+  inset: -5%;
+  z-index: -2;
+  background: url("/images/sky-wing-threshold.png") center/cover no-repeat;
+  filter: brightness(0.55) saturate(0.88);
+  animation: sky-passage-forward 1.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.phase-corridor .sky-transition-image {
+  filter: brightness(0.9) saturate(0.9);
+}
+
+.phase-returning .sky-transition-image {
+  animation-direction: reverse;
+  filter: brightness(0.65) saturate(0.82);
+}
+
+.sky-transition-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.16), transparent 35%),
+    linear-gradient(90deg, rgba(22, 37, 44, 0.62), transparent 34%, rgba(22, 37, 44, 0.56)),
+    linear-gradient(0deg, rgba(8, 18, 27, 0.68), transparent 58%);
+}
+
+.sky-transition-scene p {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  color: #f2ddb0;
+  font: 700 0.85rem/1 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0.15rem 0.65rem #0b1620;
+  white-space: nowrap;
+}
+
+/* Atmospheric Background */
+.sky-hall-location {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f1e2b6;
+  background: #060e18;
+  animation: sky-scene-in 0.78s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.sky-hall-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  background: url("/images/sky-wing-celestial-atrium.png") center/cover no-repeat;
+  filter: saturate(0.95) contrast(1.05);
+  transform: scale(1.02);
+}
+
+.sky-hall-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 250, 222, 0.12), transparent 45%),
+    linear-gradient(90deg, rgba(4, 12, 18, 0.65) 0%, transparent 35%, rgba(4, 12, 18, 0.65) 100%),
+    linear-gradient(0deg, rgba(3, 10, 16, 0.8) 0%, transparent 40%);
+}
+
+.sky-hall-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.sky-hall-clouds i {
+  position: absolute;
+  width: 25vw;
+  height: 8vw;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(246, 252, 252, 0.25), transparent 70%);
+  filter: blur(12px);
+  animation: sky-cloud-drift 18s ease-in-out infinite alternate;
+}
+
+.sky-clouds-one i:nth-child(1) { left: -3%; bottom: 20%; }
+.sky-clouds-one i:nth-child(2) { left: 42%; bottom: 12%; animation-delay: -5s; }
+.sky-clouds-one i:nth-child(3) { right: 4%; top: 30%; animation-delay: -9s; }
+.sky-clouds-two i:nth-child(1) { left: 20%; top: 15%; animation-delay: -3s; }
+.sky-clouds-two i:nth-child(2) { right: -2%; bottom: 25%; animation-delay: -7s; }
+
+.sky-celestial-rings {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  z-index: -1;
+  width: 22rem;
+  height: 8rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.sky-celestial-rings i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(225, 193, 119, 0.3);
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  box-shadow: 0 0 1.5rem rgba(244, 219, 151, 0.12);
+  animation: sky-ring-turn 28s linear infinite;
+}
+
+.sky-celestial-rings i:nth-child(2) {
+  transform: rotate(23deg) scale(0.75, 1.3);
+  animation-direction: reverse;
+  animation-duration: 20s;
+}
+
+.sky-celestial-rings i:nth-child(3) {
+  transform: rotate(0deg) scale(1.15, 0.55);
+  animation-duration: 35s;
+}
+
+.sky-gold-dust {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sky-gold-dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f0d892;
+  box-shadow: 0 0 0.5rem #f3d993;
+  opacity: 0.6;
+  animation: sky-dust-rise 9s linear infinite;
+}
+
+.sky-gold-dust i:nth-child(1) { left: 15%; bottom: 10%; animation-duration: 11s; }
+.sky-gold-dust i:nth-child(2) { left: 32%; bottom: 5%; animation-duration: 8s; }
+.sky-gold-dust i:nth-child(3) { left: 48%; bottom: 15%; animation-duration: 13s; }
+.sky-gold-dust i:nth-child(4) { left: 65%; bottom: 8%; animation-duration: 10s; }
+.sky-gold-dust i:nth-child(5) { left: 82%; bottom: 12%; animation-duration: 12s; }
+.sky-gold-dust i:nth-child(n+6) { left: calc((var(--n, 7) * 6%) + 5%); }
+
+/* ─────────────────────────────────────────────────────────────
+   SPATIAL WAYPOINTS (Clean, Non-overlapping, Luxury Gothic)
+   ───────────────────────────────────────────────────────────── */
+.sky-waypoints-container {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.sky-spatial-waypoint {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+/* Strategic positions with ZERO collisions */
+.sky-point-phoenix {
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sky-point-hippogriff {
+  top: 50%;
+  left: 7%;
+}
+
+.sky-point-occamy {
+  top: 26%;
+  right: 7%;
+}
+
+.sky-point-thestral {
+  top: 60%;
+  right: 7%;
+}
+
+/* Beacon Orb */
+.sky-beacon-orb {
+  position: relative;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.sky-beacon-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 205, 120, 0.45) 0%, rgba(200, 155, 65, 0.15) 60%, transparent 80%);
+  border: 1px solid rgba(240, 205, 120, 0.6);
+  box-shadow: 0 0 15px rgba(240, 205, 120, 0.35);
+  transition: all 0.25s ease;
+  animation: beacon-pulse 3s infinite ease-in-out;
+}
+
+@keyframes beacon-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 25px rgba(240, 205, 120, 0.6); }
+}
+
+.sky-beacon-glyph {
+  position: relative;
+  z-index: 2;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* Plaque Card */
+.sky-plaque-card {
+  width: min(18rem, 28vw);
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(6, 14, 24, 0.92) 0%, rgba(14, 25, 40, 0.88) 100%);
+  border: 1px solid rgba(220, 185, 115, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 0 15px rgba(220, 185, 115, 0.05);
+  backdrop-filter: blur(16px);
+  text-align: start;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sky-plaque-tag {
+  color: #dfbe78;
+  font-family: 'Cairo', 'Cinzel', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sky-plaque-title {
+  color: #faebd0;
+  font-family: 'Noto Naskh Arabic', 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.sky-plaque-detail {
+  color: #c9bca0;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 0.15rem 0 0.3rem 0;
+}
+
+.sky-plaque-prompt {
+  color: #dfbe78;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Hover & Focus States */
+.sky-spatial-waypoint:hover,
+.sky-spatial-waypoint:focus-visible,
+.sky-spatial-waypoint.is-hovered {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.sky-point-phoenix:hover,
+.sky-point-phoenix:focus-visible,
+.sky-point-phoenix.is-hovered {
+  transform: translateX(-50%) translateY(-3px) scale(1.02);
+}
+
+.sky-spatial-waypoint:hover .sky-plaque-card,
+.sky-spatial-waypoint:focus-visible .sky-plaque-card,
+.sky-spatial-waypoint.is-hovered .sky-plaque-card {
+  border-color: #f7e6c4;
+  background: linear-gradient(135deg, rgba(10, 20, 34, 0.95) 0%, rgba(22, 38, 58, 0.92) 100%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(220, 185, 115, 0.35);
+}
+
+.sky-spatial-waypoint:hover .sky-plaque-prompt,
+.sky-spatial-waypoint.is-hovered .sky-plaque-prompt {
+  color: #fff4d4;
+  transform: translateX(-3px);
+}
+
+.sky-spatial-waypoint:hover .sky-beacon-glow,
+.sky-spatial-waypoint.is-hovered .sky-beacon-glow {
+  transform: scale(1.25);
+  box-shadow: 0 0 30px rgba(240, 205, 120, 0.85);
+  border-color: #fff;
+}
+
+/* Return Button */
+.sky-return {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 25;
+  border: 1px solid rgba(220, 185, 115, 0.6);
+  background: rgba(8, 16, 26, 0.85);
+  padding: 0.65rem 1.1rem;
+  color: #dfbe78;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.sky-return:hover {
+  background: rgba(220, 185, 115, 0.2);
+  border-color: #faebd0;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes sky-scene-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sky-passage-forward {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+
+@keyframes sky-cloud-drift {
+  to { transform: translateX(2.5rem) translateY(-0.8rem) scale(1.08); }
+}
+
+@keyframes sky-ring-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sky-dust-rise {
+  from { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.8; }
+  to { transform: translateY(-85vh) translateX(0.8rem); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sky-point-phoenix { top: 12%; }
+  .sky-point-hippogriff { top: 48%; left: 4%; }
+  .sky-point-occamy { top: 25%; right: 4%; }
+  .sky-point-thestral { top: 64%; right: 4%; }
+  .sky-plaque-card { width: min(16rem, 42vw); padding: 0.6rem 0.8rem; }
+  .sky-plaque-title { font-size: 1rem; }
+  .sky-plaque-detail { font-size: 0.72rem; }
+}
+
+@media (max-width: 768px) {
+  .sky-waypoints-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 5rem 1rem 4rem 1rem;
+    overflow-y: auto;
+    position: relative;
+    height: 100vh;
+  }
+  .sky-spatial-waypoint {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100%;
+  }
+  .sky-plaque-card {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-hall-clouds i,
+  .sky-celestial-rings i,
+  .sky-gold-dust i,
+  .sky-transition-image {
+    animation: none;
+  }
+}

@@ -1,0 +1,374 @@
+/* Design reminder: controls are slim physical brass labels mounted at the upper architectural edge; environmental worlds, not interface cards, remain the visual focus. */
+
+.booth-zone {
+  display: none !important;
+}
+
+.atlas-header {
+  align-items: center;
+  gap: .65rem;
+}
+
+.atlas-knowledge-tab {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "seal overline" "seal title";
+  column-gap: .48rem;
+  min-width: 9.8rem;
+  border: 1px solid rgba(223, 188, 114, .65);
+  border-inline-start: 3px solid #c9a96a;
+  background: linear-gradient(105deg, rgba(4, 10, 13, .94), rgba(104, 68, 25, .54), rgba(5, 11, 13, .92));
+  padding: .4rem .62rem .42rem .5rem;
+  color: #f2dfad;
+  text-align: start;
+  box-shadow: inset 0 0 0 1px rgba(248, 222, 159, .08), inset 0 1px 0 rgba(255, 235, 179, .14), 0 .34rem .9rem rgba(0, 0, 0, .32);
+  transition: transform .16s cubic-bezier(.23, 1, .32, 1), border-color .16s ease, background .16s ease;
+}
+
+.atlas-knowledge-tab::after,
+.wing-top-strip::after {
+  content: "";
+  position: absolute;
+  inset: .18rem;
+  border-top: 1px solid rgba(247, 219, 149, .26);
+  border-bottom: 1px solid rgba(32, 19, 5, .62);
+  pointer-events: none;
+}
+
+.atlas-knowledge-tab:hover,
+.atlas-knowledge-tab:focus-visible {
+  border-color: #f0d28a;
+  background: linear-gradient(105deg, rgba(8, 15, 17, .96), rgba(142, 93, 29, .64), rgba(8, 15, 16, .94));
+  transform: translateY(-1px);
+}
+
+.atlas-knowledge-tab:active,
+.wing-top-audio button:active {
+  transform: scale(.97);
+}
+
+.atlas-knowledge-tab > i {
+  grid-area: seal;
+  align-self: center;
+  display: grid;
+  width: 1.08rem;
+  height: 1.08rem;
+  place-items: center;
+  border: 1px solid rgba(228, 191, 109, .86);
+  border-radius: 50%;
+  color: #e6c178;
+  font: .42rem/1 Cormorant Garamond, serif;
+  box-shadow: inset 0 0 0 .16rem rgba(201, 169, 106, .14), 0 0 .5rem rgba(201, 169, 106, .14);
+}
+
+.atlas-knowledge-tab > span {
+  grid-area: overline;
+  color: #cdb075;
+  font: 700 .36rem/1 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: .12em;
+}
+
+.atlas-knowledge-tab > b {
+  grid-area: title;
+  margin-top: .1rem;
+  color: #f7e1a9;
+  font: 700 .65rem/1.1 "Noto Naskh Arabic", serif;
+}
+
+.atlas-root.is-entered .atlas-header {
+  opacity: .9;
+  transform: translateY(-.2rem);
+}
+
+.wing-top-strip {
+  position: absolute;
+  top: .9rem;
+  right: 1rem;
+  z-index: 8;
+  display: flex;
+  align-items: stretch;
+  gap: .4rem;
+  max-width: calc(100% - 2rem);
+  border: 1px solid rgba(221, 186, 111, .7);
+  background: linear-gradient(105deg, rgba(4, 10, 13, .94), rgba(71, 48, 22, .42), rgba(5, 11, 13, .91));
+  padding: .3rem .38rem .3rem .58rem;
+  color: #f3dfad;
+  box-shadow: inset 0 0 0 1px rgba(245, 220, 158, .07), 0 .45rem 1.1rem rgba(0, 0, 0, .33);
+  direction: rtl;
+}
+
+.sky-hall-location .wing-top-strip {
+  border-color: rgba(222, 197, 136, .82);
+  background: linear-gradient(105deg, rgba(13, 26, 31, .94), rgba(150, 119, 61, .48), rgba(18, 35, 42, .92));
+}
+
+.water-hall-location .wing-top-strip {
+  border-color: rgba(168, 206, 191, .68);
+  background: linear-gradient(105deg, rgba(4, 24, 29, .96), rgba(31, 91, 88, .58), rgba(5, 25, 29, .94));
+}
+
+.danger-wing-location .wing-top-strip {
+  border-color: rgba(224, 183, 106, .78);
+  background: linear-gradient(105deg, rgba(18, 12, 12, .96), rgba(95, 55, 26, .57), rgba(16, 18, 18, .94));
+}
+
+.forest-wing-connected .wing-top-strip {
+  border-color: rgba(189, 183, 111, .72);
+  background: linear-gradient(105deg, rgba(10, 24, 19, .96), rgba(78, 87, 37, .56), rgba(10, 25, 19, .94));
+}
+
+.restricted-wing-location .wing-top-strip {
+  border-color: rgba(190, 171, 126, .65);
+  background: linear-gradient(105deg, rgba(10, 13, 18, .97), rgba(66, 51, 34, .54), rgba(8, 14, 20, .96));
+}
+
+.wing-top-title {
+  min-width: 0;
+  position: relative;
+  padding: .16rem 1.55rem .1rem .1rem;
+  text-align: right;
+}
+
+.wing-top-title::before {
+  content: "◉";
+  position: absolute;
+  right: .14rem;
+  top: 50%;
+  display: grid;
+  width: .95rem;
+  height: .95rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgba(230, 195, 113, .78);
+  border-radius: 50%;
+  color: #e5bf72;
+  font: .38rem/1 Cormorant Garamond, serif;
+  box-shadow: inset 0 0 0 .14rem rgba(201, 169, 106, .13), 0 0 .42rem rgba(201, 169, 106, .12);
+}
+
+.wing-top-title > span {
+  display: block;
+  overflow: hidden;
+  color: #cba96a;
+  font: 700 .38rem/1 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: .1em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wing-top-title h2 {
+  margin: .18rem 0 0;
+  color: #f5dda3;
+  font: 700 clamp(.88rem, 1.55vw, 1.25rem)/1 "Noto Naskh Arabic", serif;
+  text-shadow: 0 .1rem .45rem rgba(0, 0, 0, .72);
+}
+
+.wing-top-audio {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .26rem;
+  border-inline-start: 1px solid rgba(221, 186, 111, .32);
+  padding-inline-start: .38rem;
+}
+
+.wing-top-audio button {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 1.85rem;
+  border: 1px solid rgba(217, 181, 101, .66);
+  background: rgba(12, 18, 19, .64);
+  padding: .26rem .4rem;
+  color: #e8c87f;
+  font: 700 .4rem/1 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: .07em;
+  transition: transform .16s cubic-bezier(.23, 1, .32, 1), background .16s ease, color .16s ease;
+}
+
+.wing-top-audio button > i {
+  display: grid;
+  width: .84rem;
+  height: .84rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  font: .46rem/1 Cormorant Garamond, serif;
+  font-style: normal;
+}
+
+.wing-top-audio button.is-playing {
+  border-color: rgba(237, 203, 123, .9);
+  background: rgba(161, 107, 36, .28);
+  color: #ffe0a1;
+}
+
+.wing-top-audio input[type="range"],
+.music-volume-row input[type="range"] {
+  accent-color: #d6b269;
+  cursor: pointer;
+}
+
+.wing-top-audio input[type="range"] {
+  width: 3.35rem;
+  margin: 0;
+}
+
+.music-volume-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.5rem;
+  align-items: center;
+  gap: .8rem;
+  border-top: 1px solid rgba(221, 186, 111, .2);
+  padding-top: .8rem;
+}
+
+.music-volume-row > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  color: #ead7aa;
+}
+
+.music-volume-row b,
+.music-volume-row small {
+  font: 700 .62rem/1 "Noto Sans Arabic", sans-serif;
+}
+
+.music-volume-row small { color: #d7b36e; }
+
+@media (max-width: 860px) {
+  .atlas-header {
+    align-items: center;
+    gap: .3rem;
+  }
+
+  .atlas-knowledge-tab {
+    min-width: 0;
+    padding: .31rem .4rem .33rem;
+  }
+
+  .atlas-knowledge-tab > i { width: .92rem; height: .92rem; font-size: .35rem; }
+  .atlas-knowledge-tab > span { display: none; }
+  .atlas-knowledge-tab > b { margin: 0; font-size: .55rem; white-space: nowrap; }
+
+  .wing-top-strip {
+    top: .55rem;
+    right: .6rem;
+    left: .6rem;
+    max-width: none;
+    gap: .28rem;
+    padding: .25rem .3rem .25rem .46rem;
+  }
+
+  .wing-top-title { flex: 1 1 auto; padding: .1rem 1.25rem .1rem .1rem; }
+  .wing-top-title::before { width: .76rem; height: .76rem; font-size: .31rem; }
+  .wing-top-title > span { font-size: .31rem; letter-spacing: .075em; }
+  .wing-top-title h2 { margin-top: .13rem; font-size: .9rem; }
+  .wing-top-audio { flex: 0 0 auto; gap: .2rem; padding-inline-start: .3rem; }
+  .wing-top-audio button { min-height: 1.65rem; padding: .22rem .3rem; }
+  .wing-top-audio button b { display: none; }
+  .wing-top-audio button > i { width: .86rem; height: .86rem; font-size: .48rem; }
+  .wing-top-audio input[type="range"] { width: 2.6rem; }
+  .music-volume-row { grid-template-columns: 1fr 6.25rem; gap: .55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-knowledge-tab,
+  .wing-top-audio button { transition: none; }
+}
+
+/* Final navigation pass: Knowledge belongs inside the tools drawer; every museum tool reads as one equal-sized archival tab. */
+.atlas-knowledge-tab { display: none !important; }
+.atlas-tool-cluster {
+  align-items: center;
+  gap: .28rem;
+}
+.atlas-tool-cluster > button,
+.atlas-tool-cluster > .atlas-knowledge-menu-item {
+  box-sizing: border-box;
+  flex: 0 0 8.4rem;
+  width: 8.4rem;
+  min-width: 8.4rem;
+  height: 2.15rem;
+  min-height: 2.15rem;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.atlas-tool-cluster > button > *,
+.atlas-knowledge-menu-item > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atlas-knowledge-menu-item {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "seal overline" "seal title";
+  column-gap: .34rem;
+  text-align: start;
+}
+.atlas-knowledge-menu-item::before { display: none !important; }
+.atlas-knowledge-menu-item > i {
+  grid-area: seal;
+  display: grid;
+  width: .92rem;
+  height: .92rem;
+  place-items: center;
+  border: 1px solid rgba(228, 191, 109, .86);
+  border-radius: 50%;
+  color: #e6c178;
+  font: .38rem/1 Cormorant Garamond, serif;
+}
+.atlas-knowledge-menu-item > span {
+  grid-area: overline;
+  color: #cdb075;
+  font: 700 .34rem/1 Manrope, "Noto Sans Arabic", sans-serif;
+  letter-spacing: .08em;
+}
+.atlas-knowledge-menu-item > b {
+  grid-area: title;
+  color: #f7e1a9;
+  font: 700 .53rem/1.05 "Noto Naskh Arabic", serif;
+}
+.atlas-tool-cluster > button:not(.atlas-knowledge-menu-item) {
+  font-size: .52rem;
+}
+.atlas-tool-cluster > button.audio-pill {
+  flex-basis: 8.4rem;
+  width: 8.4rem;
+}
+@media (max-width: 860px) {
+  .atlas-tool-cluster {
+    align-items: stretch;
+    gap: .32rem;
+  }
+  .atlas-tool-cluster > button,
+  .atlas-tool-cluster > .atlas-knowledge-menu-item {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 2.25rem;
+    min-height: 2.25rem;
+  }
+  .atlas-knowledge-menu-item {
+    column-gap: .2rem;
+    padding: .3rem !important;
+  }
+  .atlas-knowledge-menu-item > i { width: .72rem; height: .72rem; font-size: .31rem; }
+  .atlas-knowledge-menu-item > span { display: none; }
+  .atlas-knowledge-menu-item > b { font-size: .46rem; }
+  .atlas-tool-cluster > button:not(.atlas-knowledge-menu-item) { font-size: .44rem; }
+  .atlas-tool-cluster > button.audio-pill { flex-basis: 0; width: auto; }
+  .atlas-tool-cluster .language-switch { grid-column: span 2; min-height: 2.05rem; height: 2.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-tool-cluster > button { transition: none; }
+}

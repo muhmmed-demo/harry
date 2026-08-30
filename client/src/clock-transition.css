@@ -1,0 +1,120 @@
+/* Midnight adventure: the interactive point is exactly at the centre of the real clock face; only its embedded hands move. */
+.atlas-root { background: #090f18; }
+.atlas-hero { filter: brightness(1.08) contrast(1.02) saturate(.92); transition: filter 2.8s cubic-bezier(.23, 1, .32, 1), transform 2.8s cubic-bezier(.23, 1, .32, 1); }
+.atlas-wash { background: linear-gradient(90deg, rgba(5,10,16,.66) 0%, rgba(7,13,20,.18) 37%, rgba(5,9,15,.025) 67%, rgba(4,8,14,.56) 100%), linear-gradient(0deg, rgba(4,8,14,.67) 0%, transparent 46%, rgba(5,9,15,.18) 100%); transition: background 2.8s ease; }
+.atlas-light-line { background: linear-gradient(90deg, transparent, rgba(201,169,106,.36), rgba(221,187,118,.46), transparent); transition: opacity 2s ease; }
+.booth-structure { border-color: rgba(227,192,119,.78); background: linear-gradient(90deg, rgba(15,20,27,.3), rgba(75,46,24,.14)), radial-gradient(circle at 50% 38%, rgba(220,167,74,.25), transparent 30%); }
+.booth-callout { border-color: rgba(220,181,103,.42); border-inline-start-color: #c9a96a; background: rgba(9,14,20,.9); }
+.booth-zone::before { background: linear-gradient(90deg, #1c120c, #6e4822 50%, #1c120c); border-color: rgba(219,183,108,.48); }
+
+.clock-aura {
+position: absolute;
+z-index: 4;
+  left: 50.08%;
+  top: 22.2%;
+width: 4.1rem;
+height: 4.1rem;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: transparent;
+  box-shadow: none;
+  opacity: .9;
+}
+
+.clock-aura::before,
+.clock-aura::after { display: none; }
+
+.clock-aura .clock-hour,
+.clock-aura .clock-minute {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 50%;
+  display: block;
+  width: 1.2px;
+  border-radius: 999px;
+  background: linear-gradient(#f8dfaa, #87612a);
+  box-shadow: 0 0 4px rgba(237, 191, 101, .46);
+  transform-origin: 50% 100%;
+  transition: transform 3.2s cubic-bezier(.23, 1, .32, 1), box-shadow 2.2s ease;
+}
+
+.clock-aura .clock-hour { height: 1.18rem; transform: translateX(-50%) rotate(30deg); }
+.clock-aura .clock-minute { height: 1.78rem; transform: translateX(-50%) rotate(180deg); }
+.clock-aura em { position: absolute; z-index: 2; left: 50%; top: 50%; width: .25rem; height: .25rem; border-radius: 50%; background: #e1b969; transform: translate(-50%, -50%); box-shadow: 0 0 5px rgba(235,181,82,.44); }
+
+.clock-hotspot {
+position: absolute;
+z-index: 6;
+  left: 50.08%;
+  top: 22.2%;
+width: 1.65rem;
+height: 1.65rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #f5d798;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.clock-hotspot i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .42rem;
+  height: .42rem;
+  border: 1px solid rgba(240, 198, 116, .76);
+  border-radius: 50%;
+  background: rgba(176, 111, 48, .27);
+  box-shadow: 0 0 0 3px rgba(183, 115, 50, .06), 0 0 8px rgba(235, 181, 82, .18);
+  transform: translate(-50%, -50%);
+  transition: opacity .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.clock-hotspot span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + .2rem);
+  padding: .3rem .45rem;
+  border: 1px solid rgba(196, 142, 82, .6);
+  background: rgba(7,13,20,.88);
+  color: #f0d3a2;
+  font: 700 .5rem/1 "Noto Sans Arabic", sans-serif;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.clock-hotspot:hover span,
+.clock-hotspot:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
+.clock-hotspot:hover i,
+.clock-hotspot:focus-visible i { background: rgba(223, 173, 80, .5); box-shadow: 0 0 0 4px rgba(183, 115, 50, .09), 0 0 13px rgba(235, 181, 82, .3); }
+
+.atlas-root.is-midnight .clock-aura .clock-hour,
+.atlas-root.is-midnight .clock-aura .clock-minute { transform: translateX(-50%) rotate(0deg); box-shadow: 0 0 13px rgba(255, 221, 146, .88); }
+.atlas-root.is-midnight .clock-hotspot { pointer-events: none; }
+.atlas-root.is-midnight .clock-hotspot i,
+.atlas-root.is-midnight .clock-hotspot span { opacity: 0; }
+.atlas-root.is-midnight .atlas-hero { filter: brightness(.76) contrast(1.1) saturate(.8); transform: scale(1.035); }
+.atlas-root.is-midnight .atlas-wash { background: radial-gradient(circle at 50% 31%, rgba(218, 173, 87, .14), transparent 17%), linear-gradient(90deg, rgba(3,7,14,.72) 0%, rgba(7,13,20,.25) 35%, rgba(4,8,14,.1) 66%, rgba(3,7,14,.64) 100%), linear-gradient(0deg, rgba(3,7,14,.77) 0%, transparent 48%); }
+.atlas-root.is-midnight .atlas-light-line { opacity: .85; }
+.atlas-root.is-midnight::after { content: ""; position: absolute; z-index: 3; left: 50.08%; top: 22.2%; width: 12rem; height: 12rem; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(circle, rgba(230,187,102,.12), transparent 64%); animation: midnight-arrival 2.7s ease-out both; }
+
+@keyframes midnight-arrival { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.64); } 45% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 100% { opacity: .25; transform: translate(-50%, -50%) scale(1.2); } }
+
+@media (max-width: 860px) {
+.atlas-hero { filter: brightness(1.04) contrast(1.01) saturate(.9); }
+  .clock-aura { left: 50.08%; top: 22%; width: 3.95rem; height: 3.95rem; }
+.clock-aura .clock-hour { height: 1.2rem; }
+.clock-aura .clock-minute { height: 1.7rem; }
+  .clock-hotspot { left: 50.08%; top: 22%; width: 1.8rem; height: 1.8rem; }
+  .atlas-root.is-midnight::after { left: 50.08%; top: 22%; width: 11rem; height: 11rem; }
+}

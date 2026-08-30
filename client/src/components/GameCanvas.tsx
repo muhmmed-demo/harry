@@ -1,13 +1,13 @@
 import "@/creature-master-exhibit.css";
 // Design philosophy: a cinematic magical creatures museum — a readable gothic hall with a physical side knowledge booth, never a generic dashboard.
 /** Water travel integration: lock the viewport during the physical water route so its scenes replace the hall rather than entering normal page flow. */
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { CreatureModelCanvas } from "@/components/CreatureModelCanvas";
 import { MagicalWandCursor } from "@/components/MagicalWandCursor";
 import { ForestLivingAtmosphere, SkyLivingAtmosphere, WaterLivingAtmosphere, DangerLivingAtmosphere } from "@/components/LivingAtmosphere";
 import { basiliskMystery, creatureRecords, galleryRecords, type CreatureId, type GalleryId } from "@/data/museumData";
 import { discoverCreature, getForestCreatureState, grantBadge, loadMuseumProgress, saveMuseumProgress, updateForestCreatureState, type MuseumProgress } from "@/lib/museumProgress";
-import { loadAudioSettings, playClockTick, playMuseumEffect, saveAudioSettings, setMuseumMusicTrack, speakMuseumLine, playClueAudio, playGuideAudio, type AudioSettings, type MuseumMusicTrack } from "@/lib/museumAudio";
+import { loadAudioSettings, playClockTick, playMuseumEffect, saveAudioSettings, setMuseumMusicTrack, speakMuseumLine, playClueAudio, playGuideAudio, stopVoiceAudio, creatureAudioFiles, type AudioSettings, type MuseumMusicTrack } from "@/lib/museumAudio";
 
 /** Design reminder: Forest Hall stays a cinematic Gothic museum location; discovery cues are physical, sparse, and never HUD-like. Water Wing is an independent submerged realm of living rock, glass-water, and contextual discoveries—not a blue-lit hall. */
 
@@ -415,17 +415,17 @@ export default function GameCanvas() {
     {overlay === "journal" && <Overlay onClose={() => setOverlay(null)}><MuseumJournal language={language} ui={ui} progress={progress} /></Overlay>}
     {overlay === "audio" && <Overlay onClose={() => setOverlay(null)}><AudioSettingsPanel ui={ui} settings={audioSettings} onChange={updateAudio} onMusicVolumeChange={updateMusicVolume} /></Overlay>}
     {overlay === "gallery" && activeGallery && activeGallery !== "forest" && activeGallery !== "water" && activeGallery !== "dangerous" && <Overlay onClose={() => setOverlay(null)}><GalleryView language={language} ui={ui} galleryId={activeGallery} onBack={openMap} onCreature={openCreature} /></Overlay>}
-    {overlay === "creature" && activeCreature && <CreatureExhibit language={language} ui={ui} creatureId={activeCreature} audioSettings={audioSettings} onBack={() => setOverlay(null)} />}
+    {overlay === "creature" && activeCreature && <CreatureExhibit language={language} ui={ui} creatureId={activeCreature} audioSettings={audioSettings} isMidnight={isMidnight} onBack={() => setOverlay(null)} />}
     {overlay === "quiz" && <Overlay onClose={() => setOverlay(null)}><SequentialQuiz t={t} medal={medal} activeQuestion={activeQuestion} answer={answer} score={score} complete={quizComplete} visitorName={visitorName} onVisitorNameChange={setVisitorName} onAnswer={chooseAnswer} onContinue={continueChallenge} onRestart={startChallenge} onDownload={(tier, label, name) => downloadAchievementBadge({ tier, label, score, total: quizLength, language, name })} /></Overlay>}
     {(() => {
       const getGuideTrack = () => {
+        if (overlay === "audio" || overlay === "journal" || overlay === "creature") return "/sounds/guide_buttons.m4a";
+        if (overlay === "quiz") return "/sounds/guide_ending1.m4a";
         if (forestTravel === "wing") return "/sounds/guide_niffler_bowtruckle.m4a";
         if (waterTravel === "wing") return "/sounds/guide_merpeople_grindylow.m4a";
         if (skyTravel === "wing") return "/sounds/guide_hippogriff_thestral.m4a";
         if (dangerTravel === "wing") return "/sounds/guide_manticore.m4a";
         if (restrictedTravel === "wing" || restrictedTravel === "corridor") return "/sounds/guide_restricted_section.m4a";
-        if (overlay === "audio" || overlay === "journal") return "/sounds/guide_buttons.m4a";
-        if (overlay === "quiz") return "/sounds/guide_ending1.m4a";
         return "/sounds/guide_intro.m4a";
       };
       const guideTrack = getGuideTrack();
@@ -463,8 +463,8 @@ function MidnightGate({ language, stage, step, answer, onClose, onAnswer, onCont
   };
   const complete = step >= basiliskMystery.questions.length;
   const question = basiliskMystery.questions[Math.min(step, basiliskMystery.questions.length - 1)];
-  const localized = { q: question[language], options: question.options.map((option) => option[language]), correct: question.correct };
-  return <div className="midnight-gate-screen" role="dialog" aria-modal="true" aria-label={copy.riddle}><aside className="midnight-gate-plaque"><button className="midnight-gate-close" onClick={onClose} aria-label={copy.close}>×</button><i className="midnight-gate-mark" aria-hidden="true">◉</i><span>{copy.seal}</span>{stage === "midnight" && <><h2>{copy.midnight}</h2><p>{copy.midnightCopy}</p></>}{stage === "riddle" && <><h2>{copy.riddle}</h2><p>{copy.riddleCopy}</p>{!complete && <><div className="midnight-gate-seals" aria-hidden="true">{basiliskMystery.questions.map((_, index) => <i key={index} className={index < step ? "solved" : ""}>{index + 1}</i>)}</div><h3>{localized.q}</h3><div className="midnight-gate-options">{localized.options.map((option, index) => <button disabled={answer !== null} className={answer !== null && index === localized.correct ? "correct" : answer === index ? "wrong" : ""} onClick={() => onAnswer(index)} key={option}>{option}</button>)}</div>{answer !== null && <div className="midnight-gate-footer"><p>{answer === localized.correct ? copy.correct : copy.wrong}</p><button onClick={onContinue}>{answer === localized.correct ? copy.next : copy.retry}</button></div>}</>}</>}{stage === "open" && <><h2>{copy.open}</h2><p>{copy.openCopy}</p><button className="midnight-gate-enter" onClick={onEnter}>{copy.enter}</button></>}</aside></div>;
+  const localized = { q: question[language], options: question.options.map((option: { ar: string; en: string }) => option[language]), correct: question.correct };
+  return <div className="midnight-gate-screen" role="dialog" aria-modal="true" aria-label={copy.riddle}><aside className="midnight-gate-plaque"><button className="midnight-gate-close" onClick={onClose} aria-label={copy.close}>×</button><i className="midnight-gate-mark" aria-hidden="true">◉</i><span>{copy.seal}</span>{stage === "midnight" && <><h2>{copy.midnight}</h2><p>{copy.midnightCopy}</p></>}{stage === "riddle" && <><h2>{copy.riddle}</h2><p>{copy.riddleCopy}</p>{!complete && <><div className="midnight-gate-seals" aria-hidden="true">{basiliskMystery.questions.map((_: unknown, index: number) => <i key={index} className={index < step ? "solved" : ""}>{index + 1}</i>)}</div><h3>{localized.q}</h3><div className="midnight-gate-options">{localized.options.map((option: string, index: number) => <button disabled={answer !== null} className={answer !== null && index === localized.correct ? "correct" : answer === index ? "wrong" : ""} onClick={() => onAnswer(index)} key={option}>{option}</button>)}</div>{answer !== null && <div className="midnight-gate-footer"><p>{answer === localized.correct ? copy.correct : copy.wrong}</p><button onClick={onContinue}>{answer === localized.correct ? copy.next : copy.retry}</button></div>}</>}</>}{stage === "open" && <><h2>{copy.open}</h2><p>{copy.openCopy}</p><button className="midnight-gate-enter" onClick={onEnter}>{copy.enter}</button></>}</aside></div>;
 }
 
 /** Mystery-resolution design reminder: the conclusion form is an engraved keeper's record; it reveals the prisoner's name only after a correct visitor deduction. */
@@ -722,7 +722,7 @@ function WaterHall({ language, phase, onReturn, onInspectCreature, ...musicContr
           return (
             <div
               key={zone.id}
-              className={`water-spatial-waypoint water-point-${zone.id} ${isHovered ? "is-hovered" : ""}`}
+              className={`water-spatial-waypoint water-zone water-point-${zone.id} water-zone-${zone.id} ${isHovered ? "is-hovered" : ""}`}
               onMouseEnter={() => setHoveredZone(zone.id)}
               onMouseLeave={() => setHoveredZone(null)}
               onClick={() => onInspectCreature(zone.id as CreatureId)}
@@ -823,10 +823,74 @@ function GalleryView({ language, ui, galleryId, onBack, onCreature }: { language
   return <section className="gallery-panel"><div className="gallery-backdrop" style={{ backgroundImage: `url(${gallery.backdrop})` }} /><div className="gallery-content"><header className="museum-panel-heading"><span>{gallery.number} · {ui.map}</span><h2>{gallery.name[language]}</h2><p>{gallery.summary[language]}</p></header><div className="creature-card-grid">{gallery.creatureIds.map((id, index) => { const creature = creatureRecords[id]; return <button className="creature-card" onClick={() => onCreature(id)} key={id}><b>{String(index + 1).padStart(2, "0")}</b><i className={`silhouette silhouette-${id}`} /><span>{creature.name[language]}</span><small>{creature.latinLabel}</small></button>; })}</div><button className="panel-back" onClick={onBack}>← {ui.returnMap}</button></div></section>;
 }
 
-function CreatureExhibit({ language, ui, creatureId, audioSettings, onBack }: { language: Language; ui: (typeof museumText)[Language]; creatureId: CreatureId; audioSettings: AudioSettings; onBack: () => void }) {
+function CreatureExhibit({ language, ui, creatureId, audioSettings, isMidnight, onBack }: { language: Language; ui: (typeof museumText)[Language]; creatureId: CreatureId; audioSettings: AudioSettings; isMidnight: boolean; onBack: () => void }) {
   const creature = creatureRecords[creatureId];
   const gallery = galleryRecords.find((record) => record.id === creature.gallery)!;
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  
+  const [isDialogueOpen, setIsDialogueOpen] = useState(false);
+  const [activeTrackIndex, setActiveTrackIndex] = useState<number | null>(null);
+  const [isAudioPaused, setIsAudioPaused] = useState(false);
+  const audioInstanceRef = useRef<HTMLAudioElement | null>(null);
+
+  const dialogueFiles = creatureAudioFiles[creatureId] || [];
+
+  useEffect(() => {
+    return () => {
+      if (audioInstanceRef.current) {
+        audioInstanceRef.current.pause();
+        audioInstanceRef.current = null;
+      }
+      stopVoiceAudio();
+    };
+  }, [creatureId]);
+
+  const handleToggleTrack = (index: number) => {
+    if (!audioSettings.voices) return;
+    const trackUrl = dialogueFiles[index];
+    if (!trackUrl) return;
+
+    if (activeTrackIndex === index) {
+      if (audioInstanceRef.current) {
+        if (audioInstanceRef.current.paused) {
+          audioInstanceRef.current.play()
+            .then(() => setIsAudioPaused(false))
+            .catch(() => {});
+        } else {
+          audioInstanceRef.current.pause();
+          setIsAudioPaused(true);
+        }
+      }
+    } else {
+      if (audioInstanceRef.current) {
+        audioInstanceRef.current.pause();
+      }
+      stopVoiceAudio();
+      const audio = new Audio(trackUrl);
+      audioInstanceRef.current = audio;
+      setActiveTrackIndex(index);
+      setIsAudioPaused(false);
+      audio.play().catch(() => {});
+      audio.onended = () => {
+        if (index + 1 < dialogueFiles.length) {
+          handleToggleTrack(index + 1);
+        } else {
+          setActiveTrackIndex(null);
+          setIsAudioPaused(false);
+        }
+      };
+    }
+  };
+
+  const handleMainVoiceClick = () => {
+    if (dialogueFiles.length > 0) {
+      setIsDialogueOpen((prev) => !prev);
+      if (activeTrackIndex === null) {
+        handleToggleTrack(0);
+      }
+    } else {
+      speakMuseumLine(audioSettings.voices, creature.voiceLine[language], language, creatureId);
+    }
+  };
 
   const clueLabels: Record<string, string> = language === "ar" ? {
     "basilisk-reflection": "الدليل الثالث: ما يحميك من النظرة ليس سيفًا، بل سطحٌ يعكس الحقيقة.",
@@ -836,12 +900,6 @@ function CreatureExhibit({ language, ui, creatureId, audioSettings, onBack }: { 
     "basilisk-reflection": "Third clue: what protects from the gaze is no sword, but a surface that reflects truth.",
     "basilisk-gaze": "Gaze clue: the danger comes before touch.",
     "parseltongue-seal": "Old-language seal: a command not everyone can hear."
-  };
-
-  const handlePlayVoice = () => {
-    setIsPlayingAudio(true);
-    speakMuseumLine(audioSettings.voices, creature.voiceLine[language], language, creatureId);
-    setTimeout(() => setIsPlayingAudio(false), 5000);
   };
 
   return (
@@ -922,28 +980,95 @@ function CreatureExhibit({ language, ui, creatureId, audioSettings, onBack }: { 
             </div>
           )}
 
-          {/* Secret Clue if any */}
-          {creature.clue && (
+          {/* Secret Clue if any — STRICTLY HIDDEN UNTIL MIDNIGHT IS ACTIVATED BY CLICKING THE CLOCK */}
+          {isMidnight && creature.clue && (
             <div className="ledger-clue-box">
               <div className="clue-head">
-                <span>🗝️ {language === "ar" ? "دليل سري مكتشف" : "Preserved Secret Clue"}</span>
+                <span>🗝️ {language === "ar" ? "دليل سري مكتشف (تم فكه عند منتصف الليل)" : "Secret Clue (Unlocked at Midnight)"}</span>
                 <button onClick={() => playClueAudio(audioSettings.voices, creatureId)} className="clue-audio-btn">
-                  🔊 {language === "ar" ? "استمع" : "Listen"}
+                  🔊 {language === "ar" ? "استمع للغز" : "Listen Clue"}
                 </button>
               </div>
               <p>{clueLabels[creature.clue]}</p>
             </div>
           )}
 
-          {/* Action Footer */}
+          {/* Action Footer & Dialogue Player */}
           <div className="ledger-action-bar">
-            <button 
-              className={`ledger-btn voice-btn ${isPlayingAudio ? "is-playing" : ""}`}
-              onClick={handlePlayVoice}
-            >
-              <span className="btn-icon">🔊</span>
-              <span>{language === "ar" ? "استمع لصوت المخلوق" : "Listen Voice"}</span>
-            </button>
+            <div className="dialogue-player-section">
+              <button 
+                className={`dialogue-toggle-btn ${activeTrackIndex !== null ? "is-active" : ""}`}
+                onClick={handleMainVoiceClick}
+                aria-expanded={isDialogueOpen}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <span>🔊</span>
+                  <span>
+                    {dialogueFiles.length > 1
+                      ? (language === "ar" ? `حوارات المخلوق (${dialogueFiles.length} مقاطع)` : `Dialogue Tracks (${dialogueFiles.length} Clips)`)
+                      : (language === "ar" ? "استمع لصوت المخلوق" : "Listen Voice")}
+                  </span>
+                </div>
+                {dialogueFiles.length > 1 && (
+                  <span style={{ fontSize: '0.85rem' }}>{isDialogueOpen ? "▴" : "▾"}</span>
+                )}
+              </button>
+
+              {/* Dialogue Dropdown List */}
+              {isDialogueOpen && dialogueFiles.length > 0 && (
+                <div className="dialogue-dropdown-list" role="region" aria-label="حوارات المخلوق">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.2rem', padding: '0 0.2rem' }}>
+                    <span style={{ fontSize: '0.72rem', color: '#dfbe78', fontWeight: 700 }}>
+                      {language === "ar" ? "✦ مسارات الحوار المتبادل (اختر الطرف للبدء):" : "✦ Dialogue Exchanges (Choose speaker to start):"}
+                    </span>
+                    {activeTrackIndex !== null && (
+                      <button
+                        onClick={() => {
+                          if (audioInstanceRef.current) {
+                            audioInstanceRef.current.pause();
+                            setActiveTrackIndex(null);
+                            setIsAudioPaused(false);
+                          }
+                        }}
+                        style={{ background: 'none', border: 'none', color: '#ff9e9e', fontSize: '0.7rem', cursor: 'pointer', textDecoration: 'underline' }}
+                      >
+                        {language === "ar" ? "إيقاف الكل" : "Stop All"}
+                      </button>
+                    )}
+                  </div>
+                  {dialogueFiles.map((fileUrl, idx) => {
+                    const isCurrent = activeTrackIndex === idx;
+                    const isCurrentPlaying = isCurrent && !isAudioPaused;
+                    const isPartyA = idx % 2 === 0;
+                    const speakerName = isPartyA 
+                      ? (language === "ar" ? "الطرف الأول" : "Speaker A") 
+                      : (language === "ar" ? "الطرف الثاني" : "Speaker B");
+                    const trackTitle = language === "ar"
+                      ? `مقطع ${idx + 1} (${speakerName})`
+                      : `Clip ${idx + 1} (${speakerName})`;
+
+                    return (
+                      <div key={fileUrl} className={`dialogue-item-row ${isCurrent ? "is-playing" : ""}`}>
+                        <div className="dialogue-item-info">
+                          <span className={`dialogue-party-tag ${isPartyA ? "party-a" : "party-b"}`}>
+                            {speakerName}
+                          </span>
+                          <span className="dialogue-label-text">{trackTitle}</span>
+                        </div>
+                        <button
+                          className={`dialogue-control-btn ${isCurrent ? "is-active-btn" : ""}`}
+                          onClick={() => handleToggleTrack(idx)}
+                          aria-label={isCurrentPlaying ? "Pause" : "Play"}
+                        >
+                          <span>{isCurrentPlaying ? "⏸ إيقاف" : (isCurrent ? "▶ استئناف" : "▶ تشغيل")}</span>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
             <a 
               href={creature.factSource}
               target="_blank"

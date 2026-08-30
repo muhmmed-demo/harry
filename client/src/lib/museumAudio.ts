@@ -161,12 +161,25 @@ export const creatureAudioFiles: Record<string, string[]> = {
     "/sounds/Grindylow.3dialogue.mp3.mp3",
     "/sounds/Grindylow.4dialogue.mp3.mp3"
   ],
+  grindlow: [
+    "/sounds/Grindylow.1dialogue.mp3.mp3",
+    "/sounds/Grindylow.2dialogue.mp3.mp3",
+    "/sounds/Grindylow.3dialogue.mp3.mp3",
+    "/sounds/Grindylow.4dialogue.mp3.mp3"
+  ],
   hippogriff: [
     "/sounds/Hippogriff.1.dialogue.mp3.m4a",
     "/sounds/Hippogriff.2.dialogue.mp3.m4a",
     "/sounds/Hippogriff.3.dialogue.mp3.m4a"
   ],
   merperson: [
+    "/sounds/Merpeople.1dialogue.mp3.m4a",
+    "/sounds/Merpeople.2dialogue.mp3.m4a",
+    "/sounds/Merpeople.3dialogue.mp3.m4a",
+    "/sounds/Merpeople.4dialogue.mp3.m4a",
+    "/sounds/Merpeople song.m4a"
+  ],
+  merpeople: [
     "/sounds/Merpeople.1dialogue.mp3.m4a",
     "/sounds/Merpeople.2dialogue.mp3.m4a",
     "/sounds/Merpeople.3dialogue.mp3.m4a",
@@ -197,6 +210,13 @@ export const creatureClueFiles: Record<string, string> = {
 let currentVoiceAudio: HTMLAudioElement | null = null;
 let currentGuideAudio: HTMLAudioElement | null = null;
 
+export function stopVoiceAudio() {
+  if (currentVoiceAudio) {
+    currentVoiceAudio.pause();
+    currentVoiceAudio = null;
+  }
+}
+
 export function playGuideAudio(enabled: boolean, trackUrl: string) {
   if (!enabled || typeof window === "undefined") return;
   if (currentGuideAudio) {
@@ -212,10 +232,7 @@ export function playGuideAudio(enabled: boolean, trackUrl: string) {
 
 export function playClueAudio(enabled: boolean, creatureId: string) {
   if (!enabled || typeof window === "undefined") return;
-  if (currentVoiceAudio) {
-    currentVoiceAudio.pause();
-    currentVoiceAudio = null;
-  }
+  stopVoiceAudio();
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
@@ -227,17 +244,14 @@ export function playClueAudio(enabled: boolean, creatureId: string) {
 
 export function speakMuseumLine(enabled: boolean, text: string, language: "ar" | "en", creatureId?: string) {
   if (!enabled || typeof window === "undefined") return;
-  if (currentVoiceAudio) {
-    currentVoiceAudio.pause();
-    currentVoiceAudio = null;
-  }
+  stopVoiceAudio();
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
 
   if (creatureId && creatureAudioFiles[creatureId] && creatureAudioFiles[creatureId].length > 0) {
     const files = creatureAudioFiles[creatureId];
-    const randomFile = files[Math.floor(Math.random() * files.length)];
+    const randomFile = files[0];
     currentVoiceAudio = new Audio(randomFile);
     currentVoiceAudio.play().catch(() => {});
     return;

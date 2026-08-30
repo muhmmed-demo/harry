@@ -114,10 +114,6 @@ function createModel(scene: Scene, creature: CreatureId) {
       animated.push(left, right);
     }
     animated.push(root);
-  } else if (creature === "unicorn") {
-    quadruped(silver, silver, true);
-    sphere(scene, "eye-r", root, new Vector3(0.95, 0.42, 0.16), new Vector3(0.06, 0.06, 0.06), ember);
-    sphere(scene, "eye-l", root, new Vector3(0.95, 0.42, -0.16), new Vector3(0.06, 0.06, 0.06), ember);
   } else if (creature === "centaur") {
     quadruped(brass);
     sphere(scene, "torso", root, new Vector3(-0.1, 0.78, 0), new Vector3(0.42, 0.75, 0.35), bone);
@@ -139,16 +135,6 @@ function createModel(scene: Scene, creature: CreatureId) {
     sphere(scene, "torso", root, new Vector3(0.3, 0.35, 0), new Vector3(0.38, 0.78, 0.28), creature === "merperson" ? water : silver);
     sphere(scene, "head", root, new Vector3(0.3, 1.1, 0), new Vector3(0.27, 0.27, 0.25), bone);
     tail(scene, "tail", root, [new Vector3(0.22, -0.32, 0), new Vector3(-0.25, -0.7, 0), new Vector3(-0.85, -0.95, 0)], water, 0.24);
-  } else if (creature === "grindylow") {
-    sphere(scene, "head", root, new Vector3(0, 0.28, 0), new Vector3(0.6, 0.52, 0.45), green);
-    for (const z of [-0.32, 0.32]) {
-      for (const x of [-0.3, 0.2, 0.7]) {
-        limb(scene, "finger", root, new Vector3(x, -0.35, z), new Vector3(0, 0, 0.45), new Vector3(0.34, 1.5, 0.34), green);
-      }
-    }
-    limb(scene, "horn", root, new Vector3(-0.2, 0.8, -0.2), new Vector3(0.2, 0, 0), new Vector3(0.45, 0.85, 0.45), bone);
-    sphere(scene, "eye-1", root, new Vector3(0.35, 0.42, 0.18), new Vector3(0.08, 0.08, 0.08), ember);
-    sphere(scene, "eye-2", root, new Vector3(0.35, 0.42, -0.18), new Vector3(0.08, 0.08, 0.08), ember);
   } else if (creature === "kelpie") {
     quadruped(water);
     tail(scene, "wave-tail", root, [new Vector3(-1.0, 0.1, 0), new Vector3(-1.5, 0.75, 0), new Vector3(-1.1, 1.25, 0)], water, 0.16);
@@ -161,7 +147,7 @@ function createModel(scene: Scene, creature: CreatureId) {
     right.scaling.z = 1.8;
     animated.push(left, right);
     tail(scene, "tail", root, [new Vector3(-0.98, 0.06, 0), new Vector3(-1.75, 0.36, 0), new Vector3(-2.1, 0.1, 0)], red, 0.16);
-  } else if (creature === "acromantula") {
+  } else if ((creature as string) === "acromantula") {
     sphere(scene, "abdomen", root, new Vector3(-0.35, 0.15, 0), new Vector3(0.82, 0.52, 0.65), dark);
     sphere(scene, "head", root, new Vector3(0.5, 0.23, 0), new Vector3(0.48, 0.42, 0.4), dark);
     for (let index = 0; index < 4; index += 1) {
@@ -201,7 +187,11 @@ const verifiedGlbMap: Record<string, string> = {
   bowtruckle: "Bowtruckle.glb",
   centaur: "Centaurs.glb",
   chimaera: "Chimaera.glb",
+  dementor: "Dementor.glb",
   dragon: "dragon.glb",
+  grindylow: "Grindylow.glb",
+  grindlow: "Grindylow.glb",
+  grindelwald: "Grindylow.glb",
   hippogriff: "Hippogriff.glb",
   kelpie: "kelpie.glb",
   manticore: "Manticore.glb",
@@ -211,6 +201,8 @@ const verifiedGlbMap: Record<string, string> = {
   pixie: "Pixie.glb",
   selkie: "selkie.glb",
   merperson: "Merpeople.glb",
+  merpeople: "Merpeople.glb",
+  maryperson: "Merpeople.glb",
   thestral: "Thestral.glb",
 };
 
@@ -447,15 +439,25 @@ export function CreatureModelCanvas({ creature, accent }: { creature: CreatureId
         .then((result) => {
           if (isDisposed) return;
 
-          // Ensure PBR materials are bright and vivid
+          // Ensure materials are visible and double-sided
           scene.materials.forEach((mat) => {
             if (mat instanceof PBRMaterial) {
               mat.directIntensity = 1.8;
               mat.environmentIntensity = 1.2;
+              mat.backFaceCulling = false;
+              if (mat.alpha === 0) mat.alpha = 1.0;
               if (mat.roughness != null && mat.roughness > 0.85) {
                 mat.roughness = 0.75;
               }
+            } else if (mat instanceof StandardMaterial) {
+              mat.backFaceCulling = false;
+              if (mat.alpha === 0) mat.alpha = 1.0;
             }
+          });
+
+          // Ensure mesh visibility is set
+          result.meshes.forEach((m) => {
+            m.visibility = 1.0;
           });
 
           // 1. Create pivot and parent
@@ -529,90 +531,27 @@ export function CreatureModelCanvas({ creature, accent }: { creature: CreatureId
         .catch((err) => {
           console.warn(`GLB load failed for ${glbFilename}:`, err);
           if (!isDisposed) {
+            const orb = MeshBuilder.CreateSphere("fallback-orb", { diameter: 1.6, segments: 32 }, scene);
+            orb.position = new Vector3(0, 0.4, 0);
+
+            const orbMat = new StandardMaterial("fallback-mat", scene);
+            orbMat.emissiveColor = Color3.FromHexString(accent || "#e8c872");
+            orbMat.alpha = 0.85;
+            orb.material = orbMat;
+
+            let t = 0;
+            scene.onBeforeRenderObservable.add(() => {
+              t += engine.getDeltaTime() / 1000;
+              const pulse = 1.0 + 0.08 * Math.sin(t * 2.2);
+              orb.scaling = new Vector3(pulse, pulse, pulse);
+            });
+
             setIsLoading(false);
             engine.runRenderLoop(() => {
               if (!isDisposed && scene.activeCamera) scene.render();
             });
           }
         });
-    } else if (creature === "dementor") {
-      // === DEMENTOR SPECIAL EFFECT ===
-      // Dark wraith: black shroud + cold soul-drain particles
-
-      // Core dark mass — near-invisible black sphere
-      const body = MeshBuilder.CreateSphere("dementor-body", { diameter: 1.4, segments: 24 }, scene);
-      body.position = new Vector3(0, 0.8, 0);
-      const bodyMat = new StandardMaterial("dementor-body-mat", scene);
-      bodyMat.diffuseColor = new Color3(0.02, 0.02, 0.05);
-      bodyMat.emissiveColor = new Color3(0.04, 0.04, 0.12);
-      bodyMat.alpha = 0.92;
-      body.material = bodyMat;
-
-      // Shroud tendrils — 6 dark elongated ellipsoids
-      const tendrilCount = 6;
-      const tendrils: any[] = [];
-      for (let i = 0; i < tendrilCount; i++) {
-        const angle = (i / tendrilCount) * Math.PI * 2;
-        const t = MeshBuilder.CreateSphere(`tendril-${i}`, { diameterX: 0.18, diameterY: 1.1, diameterZ: 0.18, segments: 8 }, scene);
-        t.position = new Vector3(Math.cos(angle) * 0.55, 0.2, Math.sin(angle) * 0.55);
-        t.rotation.z = Math.cos(angle) * 0.4;
-        t.rotation.x = Math.sin(angle) * 0.4;
-        const tm = new StandardMaterial(`tendril-mat-${i}`, scene);
-        tm.diffuseColor = new Color3(0.01, 0.01, 0.04);
-        tm.emissiveColor = new Color3(0.02, 0.02, 0.08);
-        tm.alpha = 0.7;
-        t.material = tm;
-        tendrils.push(t);
-      }
-
-      // Cold soul orbs — small icy blue floating particles
-      const orbCount = 12;
-      const soulOrbs: any[] = [];
-      for (let i = 0; i < orbCount; i++) {
-        const orb = MeshBuilder.CreateSphere(`soul-${i}`, { diameter: 0.06 + Math.random() * 0.06, segments: 6 }, scene);
-        orb.position = new Vector3(
-          (Math.random() - 0.5) * 2.2,
-          Math.random() * 2.0,
-          (Math.random() - 0.5) * 2.2
-        );
-        const om = new StandardMaterial(`soul-mat-${i}`, scene);
-        om.emissiveColor = new Color3(0.4, 0.7, 1.0);
-        om.alpha = 0.6 + Math.random() * 0.3;
-        orb.material = om;
-        soulOrbs.push({ mesh: orb, offset: Math.random() * Math.PI * 2, speed: 0.6 + Math.random() * 0.8 });
-      }
-
-      // Animation loop
-      let elapsed = 0;
-      scene.onBeforeRenderObservable.add(() => {
-        elapsed += engine.getDeltaTime() / 1000;
-
-        // Body slow hover
-        body.position.y = 0.8 + Math.sin(elapsed * 0.7) * 0.12;
-
-        // Tendrils writhe
-        tendrils.forEach((t, i) => {
-          const angle = (i / tendrilCount) * Math.PI * 2 + elapsed * 0.3;
-          t.position.x = Math.cos(angle) * 0.55;
-          t.position.z = Math.sin(angle) * 0.55;
-          t.position.y = 0.2 + Math.sin(elapsed * 1.1 + i) * 0.15;
-          t.scaling.y = 1.0 + Math.sin(elapsed * 1.4 + i * 0.5) * 0.2;
-        });
-
-        // Soul orbs drift upward and fade
-        soulOrbs.forEach((s) => {
-          s.mesh.position.y += 0.004;
-          if (s.mesh.position.y > 2.2) s.mesh.position.y = 0;
-          s.mesh.position.x += Math.sin(elapsed * s.speed + s.offset) * 0.003;
-          (s.mesh.material as StandardMaterial).alpha = 0.3 + Math.abs(Math.sin(elapsed * s.speed + s.offset)) * 0.5;
-        });
-      });
-
-      setIsLoading(false);
-      engine.runRenderLoop(() => {
-        if (!isDisposed && scene.activeCamera) scene.render();
-      });
-
     } else {
       console.log(`[CreatureCanvas] No GLB for "${creature}" — rendering glow fallback`);
 

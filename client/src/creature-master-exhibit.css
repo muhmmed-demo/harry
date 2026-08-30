@@ -446,6 +446,151 @@
   color: #f7e6c4;
 }
 
+/* Dialogue Interactive Dropdown Player */
+.dialogue-player-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.dialogue-toggle-btn {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(220, 185, 115, 0.22) 0%, rgba(140, 105, 45, 0.35) 100%);
+  border: 1px solid rgba(220, 185, 115, 0.65);
+  color: #fce8bd;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dialogue-toggle-btn:hover {
+  background: linear-gradient(135deg, rgba(240, 200, 120, 0.38) 0%, rgba(170, 130, 60, 0.52) 100%);
+  border-color: #f7e6c4;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.dialogue-toggle-btn.is-active {
+  border-color: #e5c378;
+  box-shadow: 0 0 20px rgba(229, 195, 120, 0.3);
+}
+
+.dialogue-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  background: rgba(8, 14, 24, 0.94);
+  border: 1px solid rgba(220, 185, 115, 0.4);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(220, 185, 115, 0.08);
+  animation: dialogue-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+@keyframes dialogue-fade-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dialogue-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.65rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  gap: 0.6rem;
+  transition: all 0.2s ease;
+}
+
+.dialogue-item-row:hover {
+  background: rgba(220, 185, 115, 0.08);
+  border-color: rgba(220, 185, 115, 0.35);
+}
+
+.dialogue-item-row.is-playing {
+  background: rgba(220, 185, 115, 0.16);
+  border-color: rgba(220, 185, 115, 0.7);
+  box-shadow: 0 0 12px rgba(220, 185, 115, 0.2);
+}
+
+.dialogue-item-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.dialogue-party-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.party-a {
+  background: rgba(220, 185, 115, 0.2);
+  color: #f7e6c4;
+  border: 1px solid rgba(220, 185, 115, 0.5);
+}
+
+.party-b {
+  background: rgba(120, 182, 191, 0.2);
+  color: #c4ecf2;
+  border: 1px solid rgba(120, 182, 191, 0.5);
+}
+
+.dialogue-label-text {
+  color: #e2ebf5;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dialogue-control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(220, 185, 115, 0.4);
+  background: rgba(20, 30, 48, 0.85);
+  color: #f7e6c4;
+  transition: all 0.18s ease;
+  min-width: 4rem;
+}
+
+.dialogue-control-btn:hover {
+  background: rgba(220, 185, 115, 0.3);
+  border-color: #f7e6c4;
+  color: #fff;
+}
+
+.dialogue-control-btn.is-active-btn {
+  background: #d4af37;
+  color: #0b1420;
+  border-color: #fff;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hogwarts-exhibit-shell {
